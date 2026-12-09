@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shmoozly: Frum News, Torah, Deals and More</title>
+<meta name="description" content="Shmoozly brings the frum world's headlines and favorite sites together on one front page, updated every 20 minutes.">
+<meta name="theme-color" content="#0c0c0c">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<!-- Google AdSense: once approved, paste the <script> Google gives you on the next line. -->
+</head>
+<body>
+
+<div class="util g"><div class="wrap">
+  <span id="gdate"></span>
+  <span id="hdate"></span>
+  <span id="shab"></span>
+  <span class="upd"><i class="pulse"></i><span id="updated">Loading headlines…</span></span>
+</div></div>
+
+<header class="mast-wrap">
+  <div class="g"><div class="wrap mast">
+    <a class="logo" href="./" aria-label="Shmoozly home">
+      <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M4 4h32a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H17l-8 7v-7H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="13" cy="15" r="2.6" fill="#cc0000"/><circle cx="20" cy="15" r="2.6" fill="#cc0000"/><circle cx="27" cy="15" r="2.6" fill="#cc0000"/></svg>
+      <span>SHMOOZLY</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <form class="sbox" id="sform" role="search">
+      <input id="q" type="search" placeholder="Search headlines and sites" aria-label="Search headlines and sites" autocomplete="off">
+    </form>
+  </div></div>
+</header>
+
+<div class="breaking" id="breaking" hidden>
+  <div class="g"><div class="wrap brk"><span class="btag" id="btag">BREAKING</span><a id="bline" href="#" target="_blank" rel="noopener"></a></div></div>
+</div>
+
+<div class="ticker" aria-label="Latest headlines">
+  <span class="ttag">LATEST</span>
+  <div class="run"><div class="track" id="track"></div></div>
+</div>
+
+<button class="newpill" id="newpill" hidden></button>
+
+<div class="g"><div class="ad ad-leader" data-ad-slot="leaderboard"><div><strong>970 × 90 Leaderboard</strong>Advertise on Shmoozly</div></div></div>
+
+<div id="search" class="g" hidden><div class="wrap">
+  <div class="sechead"><h2 id="shead">Search results</h2><button class="clear" id="sclear">Clear search</button></div>
+  <div id="sresults"></div>
+</div></div>
+
+<div id="home">
+  <div class="g"><div class="wrap top">
+    <aside class="latest">
+      <h3 class="rh"><span><i class="pulse red"></i>Latest</span><small id="lcount"></small></h3>
+      <ol class="llist" id="latest"></ol>
+    </aside>
+
+    <section class="lead">
+      <div class="hero" id="hero" aria-roledescription="carousel" aria-label="Top stories">
+        <div class="slides" id="slides"></div>
+        <button class="hnav prev" id="hprev" aria-label="Previous story">‹</button>
+        <button class="hnav next" id="hnext" aria-label="Next story">›</button>
+        <div class="dots" id="dots"></div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <aside class="side">
+      <div class="ad ad-box" data-ad-slot="sidebar-1"><div><strong>300 × 250</strong>Medium rectangle</div></div>
+      <div>
+        <h3 class="rh">Daily Tools</h3>
+        <div class="tools" id="tools"></div>
+      </div>
+      <div>
+        <h3 class="rh">Most Active Sources</h3>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="ad ad-box" data-ad-slot="sidebar-2"><div><strong>300 × 250</strong>Sponsored</div></div>
+    </aside>
+  </div></div>
+
+  <main class="g"><div class="wrap" id="sections"></div></main>
+
+  <section class="g dir"><div class="wrap">
+    <div class="sechead"><h2>Every Shmoozly Source</h2><small id="dircount"></small></div>
+    <div class="dirgrid" id="directory"></div>
+  </div></section>
+</div>
+
+<div class="g"><div class="ad ad-leader" data-ad-slot="footer"><div><strong>970 × 90 Banner</strong>Advertise on Shmoozly</div></div></div>
+
+<footer class="g"><div class="wrap">
+  <div class="fcols" id="fcols"></div>
+  <div class="fbase">
+    <span>© <span id="year"></span> Shmoozly. Headlines link to their original publishers. Shmoozly is not affiliated with the sites listed.</span>
+    <span>Advertise or suggest a site: hello@shmoozly.com (sample)</span>
+  </div>
+</div></footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
