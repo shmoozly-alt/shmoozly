@@ -1,4 +1,3 @@
-.github/workflows/update.yml
 name: Update headlines and publish site
 
 on:
