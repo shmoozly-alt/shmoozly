@@ -1,10 +1,10 @@
 # Shmoozly News
 
-The hottest frum headlines, the newest Jewish podcast episodes and the best DansDeals, refreshed every 15 minutes.
+The hottest frum headlines, the newest Jewish podcast episodes and the best DansDeals, refreshed every 5 minutes.
 
 ## What's in this folder
 - `index.html`: the website (Home, News, Israel, Community, Podcasts, Deals tabs).
-- `netlify/functions/feeds.mjs`: reads every RSS feed on Netlify's servers and returns one bundle at `/api/feeds`. Netlify caches it for 15 minutes.
+- `netlify/functions/feeds.mjs`: reads every RSS feed on Netlify's servers and returns one bundle at `/api/feeds`. Netlify caches it for 5 minutes.
 - `netlify/functions/zmanim.mjs`: turns a visitor's zip code into a location for personalized zmanim (at `/api/zmanim`).
 - `netlify.toml`: tells Netlify where the site and the function are.
 

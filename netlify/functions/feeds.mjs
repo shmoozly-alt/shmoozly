@@ -1,8 +1,8 @@
 // Shmoozly feed reader: fetches every news site, podcast and DansDeals, returns one JSON bundle.
-// Netlify's CDN caches the result for 15 minutes, so the sites are read at most 4 times an hour.
+// Netlify's CDN caches the result for 5 minutes, so the sites are read at most 12 times an hour.
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 Shmoozly/1.0';
-const FIFTEEN_MIN = 15 * 60 * 1000;
+const FIVE_MIN = 5 * 60 * 1000;
 
 export const NEWS = [
   { id: 'ywn', name: 'Yeshiva World News', urls: ['https://www.theyeshivaworld.com/feed', 'https://www.theyeshivaworld.com/news/feed'] },
@@ -22,7 +22,7 @@ export const NEWS = [
 export const PODS = [
   { id: 'lchaim', name: 'Living Lchaim', yt: { channel: 'UCJHk7NZyFnyphA_jfdK5rvA' } },
   { id: 'km', name: 'Kosher Money', yt: { playlist: 'PLI8a9R9xblEbj3S5R7i35kBL9n8sF6rCl' } },
-  { id: 'mp', name: 'Meaningful People', yt: { channel: 'UCwHYp-o1OlEVnMRoXLoaaOA' } },
+  { id: 'mp', name: 'Meaningful People', yt: { playlist: 'PLMRtGZlhEhVtRvgaOBuS6LR5hSHbD1oqP', channel: 'UCwHYp-o1OlEVnMRoXLoaaOA' } },
   { id: 'btb', name: 'Behind the Bima', yt: { playlist: 'PLDgOc89QgYN2FIgfdTCzMnhVgRKM2pvAx' } },
   { id: 'breitowitz', name: 'The Q&A with Rabbi Breitowitz', yt: { playlist: 'PLcmpd_l0Ylu5nYc-Q01HKB-UzHJhy6oJG' }, apple: 1479338239 },
   { id: 'emunah', name: 'Daily Emunah with Rabbi David Ashear', apple: 1403815619 },
@@ -96,7 +96,30 @@ async function newsSource(s) {
   return [];
 }
 
-const ytFeed = y => 'https://www.youtube.com/feeds/videos.xml?' + (y.channel ? 'channel_id=' + y.channel : 'playlist_id=' + y.playlist);
+// YouTube's channel feeds sometimes fail from cloud servers, so try several addresses for the same videos.
+// UULF... is the channel's "long videos" uploads list (no Shorts); UU... is all uploads.
+const YT = 'https://www.youtube.com/feeds/videos.xml?';
+const ytFeeds = y => {
+  const u = [];
+  if (y.channel) {
+    const id = y.channel.replace(/^UC/, '');
+    u.push(YT + 'playlist_id=UULF' + id, YT + 'channel_id=' + y.channel, YT + 'playlist_id=UU' + id);
+  }
+  if (y.playlist) u.push(YT + 'playlist_id=' + y.playlist);
+  return u;
+};
+async function ytItems(y, log) {
+  for (const u of ytFeeds(y)) {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const items = parseFeed(await get(u, 8000)).filter(i => i.yt && !/\/shorts\//.test(i.link));
+        if (items.length) { log.yt = u.split('?')[1]; return items.map(i => ({ ...i, img: 'https://i.ytimg.com/vi/' + i.yt + '/hqdefault.jpg' })); }
+        log.err.push(u.split('?')[1] + ': empty'); break;
+      } catch (e) { log.err.push(u.split('?')[1] + ': ' + e.message); }
+    }
+  }
+  return [];
+}
 async function appleFeed(id) {
   const j = JSON.parse(await get('https://itunes.apple.com/lookup?id=' + id + '&entity=podcast'));
   const r = (j.results || [])[0]; if (!r || !r.feedUrl) throw new Error('no feed');
@@ -105,8 +128,8 @@ async function appleFeed(id) {
 
 async function podSource(p) {
   let items = [], art = null, page = null;
-  const jobs = [];
-  if (p.yt) jobs.push(get(ytFeed(p.yt)).then(x => parseFeed(x).filter(i => !/\/shorts\//.test(i.link)).map(i => ({ ...i, img: i.yt ? 'https://i.ytimg.com/vi/' + i.yt + '/hqdefault.jpg' : i.img }))));
+  const jobs = [], log = { yt: null, err: [] };
+  if (p.yt) jobs.push(ytItems(p.yt, log));
   if (p.apple) jobs.push(appleFeed(p.apple).then(r => { art = r.art; page = r.page; return r.items; }));
   if (p.rss) jobs.push(get(p.rss).then(parseFeed));
   for (const r of await Promise.allSettled(jobs)) if (r.status === 'fulfilled') items.push(...r.value);
@@ -116,7 +139,7 @@ async function podSource(p) {
   if (ytI > 0 && (new Date(items[0].date) - new Date(items[ytI].date)) < 7 * 864e5) items.unshift(items.splice(ytI, 1)[0]);
   items = items.slice(0, 3)
     .map(i => ({ title: i.title, link: i.link, date: i.date, yt: i.yt, img: i.img || art, dur: i.dur }));
-  return { id: p.id, name: p.name, page, art, items };
+  return { id: p.id, name: p.name, page, art, items, check: log };
 }
 
 async function forum() {
@@ -163,12 +186,12 @@ export async function buildBundle() {
 
 let memo = null;
 export default async () => {
-  if (!memo || Date.now() - memo.t > FIFTEEN_MIN) memo = { t: Date.now(), body: JSON.stringify(await buildBundle()) };
+  if (!memo || Date.now() - memo.t > FIVE_MIN) memo = { t: Date.now(), body: JSON.stringify(await buildBundle()) };
   return new Response(memo.body, {
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'public, max-age=0, must-revalidate',
-      'netlify-cdn-cache-control': 'public, durable, s-maxage=900, stale-while-revalidate=300',
+      'netlify-cdn-cache-control': 'public, durable, s-maxage=300, stale-while-revalidate=60',
     },
   });
 };
