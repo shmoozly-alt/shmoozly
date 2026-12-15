@@ -6,6 +6,7 @@ The hottest frum headlines, the newest Jewish podcast episodes and the best Dans
 - `index.html`: the website (Home, News, Israel, Community, Podcasts, Deals tabs).
 - `netlify/functions/feeds.mjs`: reads every RSS feed on Netlify's servers and returns one bundle at `/api/feeds`. Netlify caches it for 5 minutes.
 - `netlify/functions/zmanim.mjs`: turns a visitor's zip code into a location for personalized zmanim (at `/api/zmanim`).
+- `netlify/functions/weather.mjs`: the weather strip under the ticker (at `/api/weather`). Uses the National Weather Service for US locations and Open-Meteo elsewhere; no keys needed.
 - `netlify.toml`: tells Netlify where the site and the function are.
 
 ## Put it online (the feed reader needs one of these two ways; drag-and-drop alone won't run it)
