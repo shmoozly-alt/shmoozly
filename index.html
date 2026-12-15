@@ -2,106 +2,702 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Shmoozly: Frum News, Torah, Deals and More</title>
-<meta name="description" content="Shmoozly brings the frum world's headlines and favorite sites together on one front page, updated every 20 minutes.">
-<meta name="theme-color" content="#0c0c0c">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Shmoozly: the hottest frum news, newest Jewish podcasts and best DansDeals, refreshed every 15 minutes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23081a45%22/%3E%3Ctext x=%2216%22 y=%2222%22 font-family=%22Arial Black,Arial,sans-serif%22 font-weight=%22900%22 font-style=%22italic%22 font-size=%2219%22 fill=%22%23fff%22 text-anchor=%22middle%22%3ES%3C/text%3E%3Cpath d=%22M7 26.5C13 24.5 20 24 26 25%22 stroke=%22%23ff7a1a%22 stroke-width=%222.4%22 fill=%22none%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+<title>Shmoozly.com</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<!-- Google AdSense: once approved, paste the <script> Google gives you on the next line. -->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=Montserrat:ital,wght@1,700;1,800;1,900&family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a sleek news app people open several times a day
+   IDEA a modern news app home screen: bento tiles, glass bars, live strip
+   PICTURE the front-page bento: big photo story, trending panel, gradient stats tile, deals tile
+   COLOUR near-black with blue/violet/coral aurora glow, white ink, deal yellow, source colours as dots
+   TYPE Geist throughout, Archivo 900 for the logo and big numbers
+   LAYOUT laptop: 12-col bento then rails and source cards; phone: stacked tiles + bottom tab bar */
+:root{color-scheme:dark;--bg:#06060b;--glass:rgba(255,255,255,.045);--glass2:rgba(255,255,255,.08);--line:rgba(255,255,255,.09);--ink:#f4f5fb;--mute:#9a9db3;--blue:#4f7cff;--violet:#8b5cf6;--coral:#ff5470;--yel:#ffcf3f;--mint:#34e0a1;--r:24px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:-20vh -10vw auto;height:90vh;z-index:-1;pointer-events:none;background:radial-gradient(40% 50% at 15% 20%,#4f7cff40,transparent 70%),radial-gradient(35% 45% at 55% 0%,#8b5cf63d,transparent 70%),radial-gradient(30% 40% at 90% 25%,#ff547030,transparent 70%)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1320px;margin-inline:auto}
+header{position:sticky;top:0;z-index:30;padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.bar{display:flex;align-items:center;gap:14px;background:rgba(14,14,22,.72);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:999px;padding:8px 10px 8px 18px;box-shadow:0 10px 40px #0007}
+.logo2{display:inline-flex;flex-direction:column;align-items:flex-start;text-decoration:none;line-height:1;flex:none}
+.lw{font:italic 900 27px/1 Montserrat,Archivo,sans-serif;letter-spacing:-.035em;color:#fff;white-space:nowrap}
+.lw em{font-style:italic;font-weight:800;color:#ff7a1a;font-size:.74em;letter-spacing:-.01em;margin-left:1px}
+.sw{display:block;width:60%;height:9px;margin:3px 0 0 9%}
+.tag{display:none;margin-top:5px;font:italic 700 11px/1 Montserrat,sans-serif;color:#c9cdf0;letter-spacing:.01em;white-space:nowrap}
+@media(min-width:1180px){.tag{display:block}}
+.flogo{display:inline-flex;flex-direction:column;align-items:flex-start;margin-bottom:14px}
+.flogo .lw{font-size:34px}
+.flogo .sw{height:12px}
+.ftag{margin-top:8px;font:italic 800 15px Montserrat,sans-serif;color:#fff}
+.logo{font-size:23px}
+.tabs{display:flex;gap:2px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:4px;margin-inline:auto}
+.tabs a{display:flex;align-items:center;gap:7px;padding:8px 16px;letter-spacing:-.005em;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--mute);transition:color .15s,background .15s}
+.tabs a svg{width:16px;height:16px;flex:none}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current=page]{background:#fff;color:#0b0b12;box-shadow:0 2px 10px #0006}
+.status{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--mute);background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 0 #34e0a180;animation:pulse 2s infinite}
+.dot.off{background:var(--yel);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 7px #34e0a100}100%{box-shadow:0 0 0 0 #34e0a100}}
+.wire{display:flex;align-items:center;gap:12px;margin-top:10px;background:rgba(14,14,22,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 8px;overflow:hidden}
+.wire b{flex:none;display:flex;align-items:center;gap:7px;background:linear-gradient(135deg,#ff5470,#ff8a3d);color:#fff;font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
+.wire b i{width:7px;height:7px;border-radius:50%;background:#fff;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+.tk{overflow:hidden;flex:1;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-in{display:inline-flex;gap:36px;white-space:nowrap;animation:tick 240s linear infinite;font-size:14px;font-weight:500}
+.tk:hover .tk-in{animation-play-state:paused}
+.tk-in a{color:#d9dbea}
+.tk-in a:hover{color:#fff}
+.tk-in span{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:middle}
+@keyframes tick{to{transform:translateX(-50%)}}
+main{padding-block:28px 70px}
+h2{font:700 clamp(24px,2.6vw,32px)/1.1 Geist,sans-serif;letter-spacing:-.03em;margin:0}
+.sec{margin-top:48px}
+.sech{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.sech p{margin:4px 0 0;color:var(--mute);font-size:14.5px}
+.more{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;color:#fff;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.more:hover{background:var(--glass2)}
+.notice{display:flex;gap:10px;align-items:center;background:linear-gradient(90deg,#ffcf3f1f,#ffcf3f08);border:1px solid #ffcf3f40;color:#ffe7a0;border-radius:16px;padding:11px 16px;font-size:14px;margin-bottom:22px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.hero{grid-column:span 6;min-height:0!important;position:relative;border-radius:28px;overflow:hidden;min-height:540px;display:flex;align-items:flex-end;border:1px solid var(--line);isolation:isolate}
+.hero .ph{position:absolute;inset:0;z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#06060bf5 6%,#06060b99 42%,#06060b00 72%)}
+.hero .tx{padding:clamp(22px,3vw,38px)}
+.hero h3{font:800 clamp(28px,3vw,42px)/1.04 Geist,sans-serif;letter-spacing:-.035em;margin:14px 0 0;max-width:22ch;text-wrap:balance}
+.hero:hover h3{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+.ph{position:relative;overflow:hidden;background-size:cover;background-position:center}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a:hover .ph img,button:hover .ph img{transform:scale(1.04)}
+.ini{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(28px,4.5vw,56px)/1 Archivo,sans-serif;color:#ffffff38;letter-spacing:-.04em;text-align:center;padding:10px}
+.ini.mic svg{width:64px;height:64px;color:#ffffff40}
+.hero .ini{display:none}
+.trend,.justin{grid-column:span 3;padding:18px 18px 8px}
+.justin h2{font-size:20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.justin h2 small{font:600 12px Geist,sans-serif;color:var(--mint);background:#34e0a118;border:1px solid #34e0a140;padding:3px 9px;border-radius:999px}
+.ji{display:block;padding:10px 0;border-top:1px solid var(--line)}
+.ji:first-of-type{border-top:0}
+.ji h4{margin:0 0 5px;font-size:14px;line-height:1.32;font-weight:600}
+.ji:hover h4{text-decoration:underline;text-underline-offset:3px}
+.ji .meta{font-size:12px;gap:8px}
+.sd{width:7px;height:7px;border-radius:50%;display:inline-block}
+.tr .meta{font-size:12px;gap:8px}
+.ji .meta i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.trend h2{font-size:20px;display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.trend h2 small{font:600 12px Geist,sans-serif;color:var(--coral);background:#ff547018;border:1px solid #ff547040;padding:3px 9px;border-radius:999px}
+.tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tr:first-of-type{border-top:0}
+.tr .n{font:900 24px/1 Archivo,sans-serif;width:30px;text-align:center;background:linear-gradient(180deg,#fff,#6b6f8f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tr h4{margin:0 0 6px;font-size:14px;line-height:1.32;font-weight:600}
+.tr:hover h4,.card:hover h4,.row:hover h4,.rk:hover h4{color:#fff;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.tops{grid-column:span 12;display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.tops-h{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tops-h h2{font-size:22px}
+.tops-h span{color:var(--mute);font-size:14px}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tc{display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .2s,border-color .2s}
+.tc:hover{transform:translateY(-3px);border-color:#ffffff2e}
+.tc:hover h4{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.tc .ph{aspect-ratio:16/9}
+.tc .ini{font-size:30px}
+.tb{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tb h4{margin:0;font-size:15px;line-height:1.32;font-weight:650;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tb .meta{margin-top:auto}
+.ddl{display:inline-block;background:#1b1305;color:#ffcf3f;font-weight:800;font-size:12px;letter-spacing:.03em;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.stat{grid-column:span 4;padding:22px;border-radius:var(--r);background:linear-gradient(140deg,#4f7cff,#8b5cf6 55%,#ff5470);position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.stat::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:#ffffff22}
+.stat h3{margin:0;font-size:15px;font-weight:700;opacity:.92}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;position:relative;z-index:1}
+.nums div{background:#ffffff1f;border:1px solid #ffffff2e;border-radius:16px;padding:12px 14px}
+.nums b{display:block;font:900 32px/1 Archivo,sans-serif;letter-spacing:-.03em}
+.nums span{font-size:12.5px;font-weight:600;opacity:.9}
+.dealt{grid-column:span 8;padding:22px;border-radius:var(--r);background:linear-gradient(135deg,#ffcf3f,#ff9f43);color:#1b1305;display:flex;flex-direction:column;gap:14px}
+.dealt .sech{margin:0}
+.dealt h2{font-size:22px;color:#1b1305}
+.dealt .more{background:#1b1305;color:#ffcf3f;border:0}
+.dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.deal{background:#fffaf0;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:9px;color:#1b1305;transition:transform .18s,box-shadow .18s}
+.deal:hover{transform:translateY(-3px);box-shadow:0 10px 24px #6b3d0033}
+.deal h4{margin:0;font-size:14.5px;line-height:1.35;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.deal .dm{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#7a5a12;font-weight:600}
+.badge{align-self:flex-start;background:#1b1305;color:#ffcf3f;font-weight:700;font-size:11px;padding:3px 9px;border-radius:999px}
+.src{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:12.5px;color:#e6e8f5;background:rgba(10,10,18,.55);border:1px solid var(--line);padding:4px 10px 4px 8px;border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap}
+.src i{width:8px;height:8px;border-radius:50%;flex:none}
+.meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.fire{color:#ffb3c0;font-weight:600;white-space:nowrap}
+.new{background:var(--mint);color:#032a1c;font-weight:800;font-size:10.5px;letter-spacing:.03em;padding:2px 7px;border-radius:999px}
+.newbar{display:inline-flex;align-items:center;gap:8px;background:#34e0a11a;color:var(--mint);border:1px solid #34e0a14d;border-radius:999px;padding:7px 15px;font-weight:600;font-size:14px;margin-bottom:18px}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start;flex:none}
+.pod{width:clamp(240px,23vw,300px);background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;text-align:left;padding:0;display:block;transition:transform .2s,border-color .2s}
+.pod:hover{transform:translateY(-4px);border-color:#ffffff2e}
+.pod .th{aspect-ratio:16/10}
+.pod .th::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06060bcc,transparent 55%)}
+.pod .play{position:absolute;right:12px;bottom:12px;z-index:1;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0b0b12;box-shadow:0 8px 24px #0009;transition:transform .2s}
+.pod .play svg{width:18px;height:18px}
+.pod:hover .play{transform:scale(1.1)}
+.pod .ext{background:var(--glass2);color:#fff;border:1px solid #ffffff40;backdrop-filter:blur(8px)}
+.pod .show{position:absolute;left:14px;bottom:14px;z-index:1;font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px;max-width:70%}
+.pod .show i{width:8px;height:8px;border-radius:50%;flex:none}
+.pod .bd{padding:14px 16px 16px}
+.pod h4{margin:0 0 8px;font-size:15.5px;line-height:1.32;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.64em}
+.cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.col{background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.col .ch{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;font-weight:700;font-size:16px}
+.col .ch i{width:12px;height:12px;border-radius:4px;flex:none}
+.row{display:block;padding:12px 18px;border-top:1px solid var(--line);transition:background .15s}
+.row:hover{background:#ffffff08}
+.row h4{margin:0 0 5px;font-size:14.5px;line-height:1.38;font-weight:600;color:#e9eaf5}
+.empty{padding:18px;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--glass);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:#ffffff2e}
+.card .ph{aspect-ratio:16/9}
+.card .src{position:absolute;top:12px;left:12px;z-index:1}
+.card .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h4{margin:0;font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.01em}
+.card .meta{margin-top:auto}
+.grid .card.big{grid-column:span 2}
+.grid .card.big .ph{aspect-ratio:21/9}
+.grid .card.big h4{font-size:24px;letter-spacing:-.02em}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.seg{display:flex;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button,.chips button{border:0;background:none;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;color:var(--mute)}
+.seg button[aria-pressed=true]{background:#fff;color:#0b0b12}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:7px;background:var(--glass);border:1px solid var(--line)}
+.chips button i{width:8px;height:8px;border-radius:50%}
+.chips button[aria-pressed=true]{background:#ffffff1f;border-color:#ffffff55;color:#fff}
+.search{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:0 14px;height:40px;width:min(260px,100%)}
+.search input{background:none;border:0;outline:0;color:var(--ink);font-size:16px;width:100%}
+.show{margin-bottom:38px}
+.show h3{font-size:20px;font-weight:700;margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;letter-spacing:-.02em}
+.show h3 i{width:10px;height:10px;border-radius:50%}
+.show h3 small{font-size:13px;font-weight:500;color:var(--mute)}
+.rank{display:grid;gap:10px}
+.rk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:14px 16px 14px 20px;transition:border-color .2s,transform .2s}
+.rk:hover{border-color:#ffcf3f66;transform:translateX(3px)}
+.rk .n{font:900 28px/1 Archivo,sans-serif;width:34px;text-align:center;background:linear-gradient(180deg,#ffcf3f,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rk h4{margin:0 0 5px;font-size:16px;line-height:1.35;font-weight:600}
+.rk .go{background:linear-gradient(135deg,#ffcf3f,#ff9f43);color:#1b1305;font-weight:700;border-radius:999px;padding:9px 16px;font-size:14px;white-space:nowrap}
+.dealbig{border-radius:28px;padding:clamp(20px,3vw,30px);background:linear-gradient(135deg,#ffcf3f,#ff9f43);color:#1b1305;margin-bottom:28px}
+.dealbig h2{color:#1b1305;font-size:24px}
+.dealbig .dg{grid-template-columns:repeat(4,minmax(0,1fr))}
+dialog{background:#0d0d16;border:1px solid var(--line);padding:0;width:min(980px,94vw);border-radius:24px;overflow:hidden;color:var(--ink);box-shadow:0 30px 80px #000c}
+dialog::backdrop{background:rgba(3,3,8,.8);backdrop-filter:blur(6px)}
+.pl{position:relative;aspect-ratio:16/9;background:#000}
+.pl iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pl .fb{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
+.pl .fb a{color:var(--blue);text-decoration:underline}
+.dlg-b{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px}
+.dlg-b b{font-size:15px}
+.x{border:1px solid var(--line);background:var(--glass);border-radius:999px;padding:8px 16px;font-weight:600}
+footer{padding-block:30px 40px;color:var(--mute);font-size:14px}
+footer .wrap{border-top:1px solid var(--line);padding-top:26px}
+footer p{margin:6px 0;max-width:80ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:16px}
+.now{overflow:hidden;padding:0}
+.now .pl{border-radius:0}
+.nowb{padding:16px 20px 18px;display:flex;flex-direction:column;gap:8px}
+.nowb .src{align-self:flex-start}
+.pl iframe{background:#000}
+.poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(90% 90% at 30% 20%,#4f7cff66,#8b5cf633 45%,#0d0d16 85%)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.poster .bigplay{position:relative;width:76px;height:76px;border-radius:50%;background:#fff;color:#0b0b12;display:grid;place-items:center;box-shadow:0 12px 40px #0009}
+.poster .bigplay svg{width:28px;height:28px}
+.poster p{position:absolute;left:0;right:0;bottom:18px;margin:0;padding:0 20px;font-weight:600}
+.poster small{color:var(--mute);font-weight:500}
+.nowb h3{margin:0;font-size:clamp(18px,2vw,22px);line-height:1.25;letter-spacing:-.02em}
+.ytl{color:#ff8a9b;font-weight:600}
+.queue{padding:16px;display:flex;flex-direction:column;min-height:0}
+.queue h4{margin:2px 4px 12px;font-size:16px;display:flex;justify-content:space-between;align-items:baseline}
+.queue h4 small{font-size:12.5px;color:var(--mute);font-weight:500}
+.ql{display:flex;flex-direction:column;gap:6px;overflow-y:auto;max-height:460px;scrollbar-width:thin}
+.qi{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:14px;padding:6px}
+.qi:hover{background:#ffffff0a}
+.qi[aria-current=true]{background:#4f7cff1f;border-color:#4f7cff66}
+.qt{aspect-ratio:16/9;border-radius:10px}
+.qi b{display:block;font-size:13.5px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.qi small{display:flex;align-items:center;gap:6px;color:var(--mute);font-size:12px;margin-top:4px}
+.qi small i{width:7px;height:7px;border-radius:50%;flex:none}
+.pl .fb p{margin:0;line-height:1.6}
+.imatile{display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:clamp(22px,3vw,34px);border-radius:28px;background:linear-gradient(135deg,#ff6fae,#a77bff);color:#fff;transition:transform .2s,box-shadow .2s}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.duo .imatile{flex-direction:column;align-items:flex-start;flex-wrap:nowrap;gap:16px}
+.duo .imatx{min-width:0}
+.duo .go2{margin-top:auto}
+.duo .imaart{width:60px;height:60px;border-radius:18px}
+.duo .imaart svg{width:32px;height:32px}
+.duo .imatile h2{font-size:clamp(28px,3vw,38px)}
+.imatile.gd{background:linear-gradient(135deg,#0ea5a4,#2563eb)}
+.imatile.gd .kick{color:#d6fbff}
+.imatile.gd .go2{color:#0b3a66}
+.imatile.gd:hover{box-shadow:0 18px 44px #0ea5a440}
+.imatile:hover{transform:translateY(-3px);box-shadow:0 18px 44px #ff6fae40}
+.imatile .kick{color:#ffe3f1}
+.imatile h2{font-size:clamp(30px,3.6vw,42px)}
+.imatile p{margin:6px 0 0;opacity:.95}
+.imatx{flex:1;min-width:220px}
+.imaart{width:72px;height:72px;border-radius:22px;background:#ffffff2b;display:grid;place-items:center;flex:none}
+.imaart svg{width:40px;height:40px}
+.imasec .sech h2{background:linear-gradient(90deg,#ff8ac0,#c4a1ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.boards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.board{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;background:linear-gradient(140deg,#ff8ac01f,#c4a1ff14);border:1px solid #ff8ac040;transition:transform .2s,border-color .2s}
+.board:hover{transform:translateY(-3px);border-color:#ff8ac0aa}
+.board .be{font-size:26px}
+.board b{font-size:16px}
+.board small{color:var(--mute);font-size:12.5px}
+.imahero{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:clamp(22px,3vw,34px);border-radius:28px;background:linear-gradient(135deg,#ff6fae,#a77bff);color:#fff}
+.imahero h2{font-size:clamp(30px,4vw,44px)}
+.imahero p{margin:8px 0 0;max-width:60ch;opacity:.95}
+.go2{background:#fff;color:#3b1450;font-weight:700;border-radius:999px;padding:11px 20px;white-space:nowrap}
+.ima .row h4{font-size:15px}
+.lead{position:relative;height:112px;margin-bottom:24px}
+.lead .ad{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .7s}
+.lead .ad.on{opacity:1;pointer-events:auto}
+.ad{position:relative;display:block;border-radius:22px;overflow:hidden;border:1px solid var(--line);height:112px;transition:transform .2s,box-shadow .2s}
+.ad:hover{box-shadow:0 12px 34px #0008}
+.adin{position:absolute;inset:0;display:flex;align-items:center;gap:20px;padding:0 26px;overflow:hidden}
+.adart{width:84px;height:84px;flex:none;opacity:.9}
+.adtx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.adtx b{font:900 clamp(22px,2.4vw,30px)/1 Archivo,sans-serif;letter-spacing:-.02em}
+.adtx span{color:#f1f3ff;font-size:14.5px;line-height:1.35;opacity:.92}
+.adcta{flex:none;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.adtag{position:absolute;top:8px;right:12px;z-index:2;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#ffffffc0;background:#00000059;padding:2px 7px;border-radius:999px}
+.adimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.adpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.adpair .ad{height:150px}
+.adpair .adin{padding:0 22px;gap:16px}
+.adpair .adart{width:64px;height:64px}
+.adpair .adcta{position:absolute;right:20px;bottom:16px}
+.adpair .adtx{padding-bottom:30px}
+.nat .ph{display:grid;place-items:center}
+.natart{width:38%;height:auto;opacity:.9}
+.nat{border-color:#ffffff24}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:230px;grid-auto-flow:dense;gap:14px}
+.tile{position:relative;display:flex;align-items:flex-end;border-radius:24px;overflow:hidden;isolation:isolate;border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:transform .25s cubic-bezier(.2,.7,.2,1),box-shadow .25s}
+.tile:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 18px 40px color-mix(in srgb,var(--c) 30%,#0000)}
+.tile .ph{position:absolute;inset:0;z-index:-2;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 30%,#06060b) 70%)!important}
+.tile .ini{display:none}
+.tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#06060b00 22%,color-mix(in srgb,var(--c) 18%,#06060bdd) 70%,#06060bf2 100%)}
+.tile .src{position:absolute;top:14px;left:14px}
+.tile .tx{padding:16px 18px;width:100%}
+.tile h4{margin:0 0 8px;font-size:16.5px;line-height:1.25;font-weight:700;letter-spacing:-.01em;color:#fff;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 12px #0008}
+.tile .meta{color:#dfe2f0}
+.tile.w2{grid-column:span 2}
+.tile.h2{grid-row:span 2}
+.tile.w2.h2 h4{font-size:clamp(22px,2.4vw,32px);line-height:1.08;letter-spacing:-.025em;-webkit-line-clamp:5}
+.tile.w2:not(.h2) h4{font-size:20px}
+.tile:hover h4{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.tile.nat .ph{display:grid;place-items:center}
+.tile.nat .natart{width:42%;max-width:120px;margin-bottom:40px}
+.col{border-top:3px solid var(--c,#fff3)}
+.col .ch{background:linear-gradient(180deg,color-mix(in srgb,var(--c,#000) 16%,transparent),transparent)}
+.kick{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+#zmBox{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.zm,.lrn{display:block}
+.zm>*+*{margin-top:16px}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.zmh,.lsum{position:relative;padding-right:52px}
+.lsum{display:block}
+.lprev{margin:6px 0 0;color:var(--mute);font-size:14px}
+.lrn[open] .lprev{display:none}
+.lrn[open] .lg{margin-top:16px}
+.chev{position:absolute;right:0;top:2px;width:40px;height:40px;border-radius:50%;background:#ffffff14;border:1px solid #ffffff26;transition:transform .25s,background .2s}
+.chev::before{content:"";position:absolute;left:50%;top:45%;width:10px;height:10px;border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translate(-50%,-50%) rotate(45deg)}
+details[open]>summary .chev{transform:rotate(180deg)}
+summary:hover .chev{background:#ffffff26}
+summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px;border-radius:12px}
+#zmBox>.empty{grid-column:1/-1}
+.zm{border-radius:28px;padding:clamp(20px,2.6vw,28px);background:radial-gradient(120% 100% at 0% 0%,#1e2a6b,#121232 45%,#0d0d18 100%);border:1px solid #4f7cff33;display:flex;flex-direction:column;gap:16px}
+.zmh{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.zmh h2{font-size:clamp(24px,2.6vw,32px)}
+.zmh p{margin:4px 0 0;color:#c9cdf0;font-size:14.5px}
+.zmh .nextz{margin-right:6px}
+.nextz{display:flex;flex-direction:column;align-items:flex-end;background:linear-gradient(135deg,#ffcf3f,#ff9f43);color:#1b1305;border-radius:18px;padding:10px 16px;text-align:right}
+.nextz span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.nextz b{font-size:16px}
+.nextz em{font-style:normal;font-weight:600;font-size:13px}
+.zip{display:flex;gap:8px;flex-wrap:wrap}
+.zip input,.zip select{background:#ffffff12;border:1px solid #ffffff2e;border-radius:999px;padding:10px 16px;color:#fff;font:500 16px Geist,sans-serif;width:150px}
+.zip select{width:auto;color:#dfe2f0}
+.zip select option{color:#000}
+.zip button{border:0;border-radius:999px;padding:10px 18px;background:#fff;color:#0b0b12;font-weight:700;font-size:15px}
+.zmsg{margin:-6px 0 0;color:#ffd98a;font-size:14px}
+.zg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.zt{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.zt span{font-size:12px;color:#b9bde0;font-weight:500;line-height:1.25}
+.zt b{font:800 19px/1.1 Geist,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.zt.past{opacity:.5}
+.zt.on{background:#ffcf3f;border-color:#ffcf3f;color:#1b1305}
+.zt.on span{color:#5c430a}
+.shab{display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;background:linear-gradient(135deg,#8b5cf633,#ff547022);border:1px solid #ffffff1f;border-radius:18px;padding:12px 16px}
+.shab .kick{flex:1 0 100%;margin:0;color:#e3d8ff}
+.shab div{display:flex;flex-direction:column;min-width:120px}
+.shab b{font:800 22px/1.1 Geist,sans-serif;font-variant-numeric:tabular-nums}
+.shab small{color:#c9cdf0;font-size:12.5px}
+.fine{margin:0;color:#9599c0;font-size:12.5px}
+.lrn{border-radius:28px;padding:clamp(20px,2.6vw,28px);background:var(--glass);border:1px solid var(--line)}
+.lrn .sech{margin-bottom:14px}
+.lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lt{display:flex;flex-direction:column;gap:3px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 6%,transparent));border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:transform .2s}
+.lt:hover{transform:translateY(-2px)}
+.lt .lk{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase}
+.lt b{font-size:15.5px;line-height:1.25}
+.lt small{color:var(--mute);font-size:12px}
+.tools3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.tool{padding:22px;display:block}
+.tsum{position:relative;padding-right:52px;display:block}
+.tprev{margin:6px 0 0;color:var(--mute);font-size:14px}
+.tool[open] .tprev{display:none}
+.tbody{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.tool h3{margin:0 0 4px;font-size:20px;letter-spacing:-.02em}
+.tool .kick{margin:0}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+.tool input[type=date],.tool input[type=number],.tool select{background:#ffffff10;border:1px solid #ffffff2a;border-radius:12px;padding:10px 12px;color:#fff;font:500 16px Geist,sans-serif;color-scheme:dark;width:100%}
+.tool select option{color:#000}
+.hrow{display:grid;grid-template-columns:70px minmax(0,1fr) 90px;gap:8px}
+.chk{display:flex;align-items:center;gap:8px;font-size:14px;color:#dfe2f0}
+.chk input{width:18px;height:18px;accent-color:#4f7cff}
+.res{background:linear-gradient(135deg,#4f7cff22,#8b5cf61a);border:1px solid #4f7cff40;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-height:48px}
+.res b{font-size:17px}
+.res span{color:#c9cdf0;font-size:14px}
+.res .warn{color:#ffd98a}
+.res ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.res li{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #ffffff14;padding-top:6px}
+.res li b{font-size:15px}
+.res .hd{font-size:14px;color:#c9cdf0}
+.res .hd b{font-size:14.5px;color:#fff}
+.res .nx{margin:6px 0 0;font-weight:700;font-size:14px}
+.res .nx small{font-weight:500;color:var(--mute)}
+.div{height:1px;background:var(--line);margin:4px 0}
+.tool .seg{align-self:flex-start}
+.up{display:flex;flex-direction:column}
+.ur{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.ur:first-child{border-top:0}
+.ur b{display:block;font-size:15px}
+.ur span{font-size:13px;color:var(--mute)}
+.ur em{font-style:normal;font-weight:700;font-size:13px;color:#ffcf3f;white-space:nowrap}
+.bnav{display:none}
+@media(max-width:1060px){.duo{grid-template-columns:1fr}.tools3{grid-template-columns:1fr}#zmBox{grid-template-columns:1fr}.mosaic{grid-template-columns:repeat(3,minmax(0,1fr))}.adpair{grid-template-columns:1fr}.justin{grid-column:span 12}.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:1fr}.ql{max-height:340px}.hero,.trend{grid-column:span 12;grid-row:auto}.hero{min-height:440px}.stat{grid-column:span 12}.dealt{grid-column:span 12}.dealbig .dg{grid-template-columns:repeat(2,minmax(0,1fr))}.status{display:none}.tabs a{padding:8px 11px;font-size:14px}}
+@media(min-width:721px) and (max-width:900px){.tabs a{padding:7px 8px;font-size:13px}.logo2 .lw{font-size:22px}}
+@media(min-width:1061px) and (max-width:1240px){.tabs a{padding:8px 11px;font-size:14px}}
+@media(max-width:720px){
+ .tabs,.status{display:none}.bar{justify-content:space-between;border-radius:22px;padding:8px 14px}
+ .bnav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:35;justify-content:space-around;background:rgba(14,14,22,.82);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:22px;padding:6px;box-shadow:0 10px 40px #000a}
+ .bnav{gap:2px;padding:5px}
+ .bnav a{flex:1 1 auto;display:flex;align-items:center;justify-content:center;padding:12px 5px;border-radius:14px;font-size:11.5px;font-weight:600;color:var(--mute);white-space:nowrap}
+ .bnav a svg{width:21px;height:21px}
+ .bnav a[aria-current=page]{color:#fff;background:#ffffff14}
+ main{padding-bottom:110px}footer{padding-bottom:110px}
+ .hero{min-height:380px;border-radius:24px}.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px;gap:10px}.tile h4{font-size:14.5px;-webkit-line-clamp:4}.tile .tx{padding:12px}.tile .src{top:10px;left:10px;font-size:11px}.tile.w2.h2 h4{font-size:22px}.zg{grid-template-columns:repeat(2,minmax(0,1fr))}.lg{grid-template-columns:1fr}.zip input{flex:1}.lead,.lead .ad,.ad,.adpair .ad{height:156px}.adin{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:10px;align-content:center;padding:0 18px}.adart,.adpair .adart{width:46px;height:46px;grid-row:span 2;align-self:start}.adtx,.adpair .adtx{padding:0}.adtx b{font-size:21px}.adtx span{font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.adcta,.adpair .adcta{position:static;justify-self:start;padding:7px 13px;font-size:12.5px}.tg{grid-template-columns:1fr}.tc{flex-direction:row}.tc .ph{width:118px;flex:none;aspect-ratio:auto}.tc .ini{font-size:20px}.dg,.dealbig .dg{grid-template-columns:1fr}
+ .grid .card.big{grid-column:auto}.grid .card.big .ph{aspect-ratio:16/9}.grid .card.big h4{font-size:19px}
+ .rk{grid-template-columns:auto minmax(0,1fr);gap:14px}.rk .go{grid-column:2;justify-self:start}
+ .search{width:100%}.mstat{display:flex!important}
+}
+.mstat{display:none;align-items:center;gap:7px;font-size:12px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.tk-in{animation:none}.tk{overflow-x:auto}.dot,.wire b i{animation:none}*{transition:none!important}}
+</style>
 </head>
 <body>
 
-<div class="util g"><div class="wrap">
-  <span id="gdate"></span>
-  <span id="hdate"></span>
-  <span id="shab"></span>
-  <span class="upd"><i class="pulse"></i><span id="updated">Loading headlines…</span></span>
-</div></div>
 
-<header class="mast-wrap">
-  <div class="g"><div class="wrap mast">
-    <a class="logo" href="./" aria-label="Shmoozly home">
-      <svg viewBox="0 0 40 36" aria-hidden="true"><path d="M4 4h32a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H17l-8 7v-7H4a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#fff"/><circle cx="13" cy="15" r="2.6" fill="#cc0000"/><circle cx="20" cy="15" r="2.6" fill="#cc0000"/><circle cx="27" cy="15" r="2.6" fill="#cc0000"/></svg>
-      <span>SHMOOZLY</span>
-    </a>
-    <nav class="nav" id="nav" aria-label="Sections"></nav>
-    <form class="sbox" id="sform" role="search">
-      <input id="q" type="search" placeholder="Search headlines and sites" aria-label="Search headlines and sites" autocomplete="off">
-    </form>
-  </div></div>
+<header class="pad">
+  <div class="wrap">
+    <div class="bar">
+      <a class="logo2" href="#home" aria-label="Shmoozly.com home"><span class="lw">Shmoozly<em>.com</em></span><svg class="sw" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12.5C55 2 135 .5 198 5C138 8 64 11.5 8 15.6C4 16 1.4 14.4 3 12.5Z" fill="#ff7a1a"/></svg><span class="tag">Everything Jewish. One Place.</span></a>
+      <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+      <div class="status"><span class="dot" id="dot"></span><span id="stx">Loading…</span></div>
+      <div class="mstat"><span class="dot" id="dot2"></span><span id="stx2"></span></div>
+    </div>
+    <div class="wire"><b><i></i>LIVE</b><div class="tk"><div class="tk-in" id="tick"></div></div></div>
+  </div>
 </header>
 
-<div class="breaking" id="breaking" hidden>
-  <div class="g"><div class="wrap brk"><span class="btag" id="btag">BREAKING</span><a id="bline" href="#" target="_blank" rel="noopener"></a></div></div>
-</div>
+<main class="pad"><div class="wrap" id="main"></div></main>
 
-<div class="ticker" aria-label="Latest headlines">
-  <span class="ttag">LATEST</span>
-  <div class="run"><div class="track" id="track"></div></div>
-</div>
+<nav class="bnav" id="bnav" aria-label="Sections"></nav>
 
-<button class="newpill" id="newpill" hidden></button>
-
-<div class="g"><div class="ad ad-leader" data-ad-slot="leaderboard"><div><strong>970 × 90 Leaderboard</strong>Advertise on Shmoozly</div></div></div>
-
-<div id="search" class="g" hidden><div class="wrap">
-  <div class="sechead"><h2 id="shead">Search results</h2><button class="clear" id="sclear">Clear search</button></div>
-  <div id="sresults"></div>
-</div></div>
-
-<div id="home">
-  <div class="g"><div class="wrap top">
-    <aside class="latest">
-      <h3 class="rh"><span><i class="pulse red"></i>Latest</span><small id="lcount"></small></h3>
-      <ol class="llist" id="latest"></ol>
-    </aside>
-
-    <section class="lead">
-      <div class="hero" id="hero" aria-roledescription="carousel" aria-label="Top stories">
-        <div class="slides" id="slides"></div>
-        <button class="hnav prev" id="hprev" aria-label="Previous story">‹</button>
-        <button class="hnav next" id="hnext" aria-label="Next story">›</button>
-        <div class="dots" id="dots"></div>
-      </div>
-      <div class="cards" id="cards"></div>
-    </section>
-
-    <aside class="side">
-      <div class="ad ad-box" data-ad-slot="sidebar-1"><div><strong>300 × 250</strong>Medium rectangle</div></div>
-      <div>
-        <h3 class="rh">Daily Tools</h3>
-        <div class="tools" id="tools"></div>
-      </div>
-      <div>
-        <h3 class="rh">Most Active Sources</h3>
-        <div class="bars" id="bars"></div>
-      </div>
-      <div class="ad ad-box" data-ad-slot="sidebar-2"><div><strong>300 × 250</strong>Sponsored</div></div>
-    </aside>
-  </div></div>
-
-  <main class="g"><div class="wrap" id="sections"></div></main>
-
-  <section class="g dir"><div class="wrap">
-    <div class="sechead"><h2>Every Shmoozly Source</h2><small id="dircount"></small></div>
-    <div class="dirgrid" id="directory"></div>
-  </div></section>
-</div>
-
-<div class="g"><div class="ad ad-leader" data-ad-slot="footer"><div><strong>970 × 90 Banner</strong>Advertise on Shmoozly</div></div></div>
-
-<footer class="g"><div class="wrap">
-  <div class="fcols" id="fcols"></div>
-  <div class="fbase">
-    <span>© <span id="year"></span> Shmoozly. Headlines link to their original publishers. Shmoozly is not affiliated with the sites listed.</span>
-    <span>Advertise or suggest a site: hello@shmoozly.com (sample)</span>
-  </div>
+<footer class="pad"><div class="wrap">
+  <div class="flogo"><span class="lw">Shmoozly<em>.com</em></span><svg class="sw" viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12.5C55 2 135 .5 198 5C138 8 64 11.5 8 15.6C4 16 1.4 14.4 3 12.5Z" fill="#ff7a1a"/></svg><span class="ftag">Everything Jewish. One Place.</span></div>
+  <p><b style="color:#fff">Shmoozly</b> gathers headlines, podcasts and deals from around the frum world and refreshes every 15 minutes. Every headline opens on its original site.</p>
+  <p>Sources: Yeshiva World News, VIN News, Matzav, The Lakewood Scoop, Monsey Scoop, Florida Scoop, CBN Unfiltered, Behadrei Haredim (bhol.co.il), Imamother, DansDeals and the podcasts listed. Shmoozly is not affiliated with any of them. Ads are marked “Ad” or “Sponsored”.</p>
 </div></footer>
 
-<script src="assets/app.js"></script>
+<dialog id="dlg"></dialog>
+
+<script>
+{
+const SNAP={"updated": "2026-12-15T00:20:00Z", "news": [{"src": "matzav", "title": "SHAS CLARIFICATION: Rav Yitzchok Yosef's Office Rejects Speculation Over Joining Eisenkot Government", "link": "https://matzav.com/shas-clarification-rav-yitzchok-yosefs-office-rejects-speculation-over-joining-eisenkot-government-reaffirms-opposition-to-reliance-on-reform-and-terror-supporters/", "date": "2026-12-15T00:15:07Z", "img": null, "comments": 0, "approx": false, "lang": null}, {"src": "matzav", "title": "OCTOBER 7 BLAME GAME: Leaked Ronen Bar Recordings Ignite Fierce Clash With Netanyahu as State Inquiry Gets Green Light", "link": "https://matzav.com/october-7-blame-game-leaked-ronen-bar-recordings-ignite-fierce-clash-with-netanyahu-as-state-inquiry-gets-green-light/", "date": "2026-12-14T23:45:18Z", "img": null, "comments": 0, "approx": false, "lang": null}, {"src": "matzav", "title": "WHY WE JOINED: Goldknopf Says Protecting the Torah World Was Behind Decision to Enter Eisenkot Government", "link": "https://matzav.com/why-we-joined-goldknopf-says-protecting-the-torah-world-was-behind-decision-to-enter-eisenkot-government/", "date": "2026-12-14T23:15:35Z", "img": null, "comments": 0, "approx": false, "lang": null}, {"src": "matzav", "title": "HISTORIC DIPLOMATIC BREAKTHROUGH: Morocco's King Appoints First Ambassador to Israel", "link": "https://matzav.com/historic-diplomatic-breakthrough-moroccos-king-appoints-first-ambassador-to-israel-upgrades-mission-to-full-embassy/", "date": "2026-12-14T22:45:38Z", "img": null, "comments": 0, "approx": false, "lang": null}, {"src": "matzav", "title": "BLAZE IN YERUSHALAYIM: Massive Fire Engulfs Migdal Ha'ir, Trapped Residents Cry Out for Rescue", "link": "https://matzav.com/blaze-in-yerushalayim-massive-fire-engulfs-migdal-hair-trapped-residents-cry-out-for-rescue/", "date": "2026-12-14T22:15:01Z", "img": "https://matzav.com/wp-content/uploads/2026/12/FIRE-1.jpg", "comments": 0, "approx": false, "lang": null}, {"src": "matzav", "title": "THE $160 BILLION WILL: Warren Buffett Leaves Millions to Loyal Employees and Vast Fortune to Charity", "link": "https://matzav.com/the-160-billion-will-warren-buffett-leaves-millions-to-loyal-employees-100-million-to-widow-and-vast-fortune-to-charity/", "date": "2026-12-14T21:15:48Z", "img": null, "comments": 0, "approx": false, "lang": null}, {"src": "matzav", "title": "RAV DOV LANDAU SPEAKS OUT: Rosh Yeshiva Defends Decision to Join Government", "link": "https://matzav.com/rav-dov-landau-speaks-out-rosh-yeshiva-defends-decision-to-join-government-condemns-attacks-on-his-close-aide/", "date": "2026-12-14T19:45:54Z", "img": null, "comments": 0, "approx": false, "lang": null}, {"src": "vin", "title": "Six Rescued From Jerusalem High-Rise Fire as 19 Firefighting Teams Battle Blaze; Firefighter Injured", "link": "https://vinnews.com/2026/12/14/major-fire-engulfs-jerusalem-high-rise-residents-signal-for-help-from-windows/", "date": "2026-12-14T23:20:00Z", "img": "https://vinnews.com/wp-content/uploads/2026/12/HZh3PlrWkAEHn37-768x1241.jpg", "comments": null, "approx": false, "lang": null}, {"src": "vin", "title": "Former Bronx Congressman José Serrano Dies At 83; Backed Israel's Security", "link": "https://vinnews.com/2026/12/14/former-bronx-congressman-jose-serrano-dies-at-83-backed-israels-security-supported-iran-nuclear-deal/", "date": "2026-12-14T23:01:00Z", "img": "https://vinnews.com/wp-content/uploads/2026/12/Jose_Serrano_official_109th_Congress_photo.jpg", "comments": null, "approx": false, "lang": null}, {"src": "vin", "title": "Suspects Posing As Amazon Workers Shoot, Rob Brooklyn Man In Latest Delivery Disguise Crime", "link": "https://vinnews.com/2026/12/14/suspects-posing-as-amazon-workers-shoot-rob-brooklyn-man-in-latest-delivery-disguise-crime/", "date": "2026-12-14T22:42:00Z", "img": "https://vinnews.com/wp-content/uploads/2026/12/Screenshot-2026-12-14-171744-768x384.png", "comments": null, "approx": false, "lang": null}, {"src": "vin", "title": "Watch: DA Releases New Subway Video Showing Teens Harassing Passengers Before Confrontation With Jacky Liang", "link": "https://vinnews.com/2026/12/14/watch-da-releases-new-subway-video-showing-teens-harassing-passengers-before-confrontation-with-jacky-liang/", "date": "2026-12-14T22:23:00Z", "img": "https://vinnews.com/wp-content/uploads/2026/12/Screenshot-2026-12-14-171538-768x376.png", "comments": null, "approx": false, "lang": null}, {"src": "vin", "title": "One Israel Fund Marks 32nd Anniversary With New Jersey Gala", "link": "https://vinnews.com/2026/12/14/one-israel-fund-marks-32nd-anniversary-with-new-jersey-gala/", "date": "2026-12-14T22:04:00Z", "img": "https://vinnews.com/wp-content/uploads/2026/12/Douglas-Murray-Eve-Harow-768x512.jpg", "comments": null, "approx": false, "lang": null}, {"src": "vin", "title": "New Jersey Reaches Deal To Keep Atlantic City Sheraton Hotel Open Past Planned Closure", "link": "https://vinnews.com/2026/12/14/new-jersey-reaches-deal-to-keep-atlantic-city-sheraton-hotel-open-past-planned-closure/", "date": "2026-12-14T21:45:00Z", "img": "https://vinnews.com/wp-content/uploads/2026/12/Screenshot_20261214_171326_Grok-768x372.jpg", "comments": null, "approx": false, "lang": null}, {"src": "ywn", "title": "SCATHING REBUKE: Brisker Rosh Yeshiva Lashes Chareidi Parties For Joining Government", "link": "https://www.theyeshivaworld.com/news/israel-news/2636811/scathing-rebuke-brisker-rosh-yeshiva-lashes-chareidi-parties-for-joining-government.html", "date": "2026-12-14T22:58:00Z", "img": null, "comments": 41, "approx": false, "lang": null}, {"src": "ywn", "title": "🔥WATCH: “Clappy” Calls Prediction Markets A “Mageifa” Spreading Through Klal Yisroel", "link": "https://www.theyeshivaworld.com/news/liveblogs/live-blog/2637136/%F0%9F%94%A5watch-clappy-calls-prediction-markets-a-mageifa-spreading-through-klal-yisroel.html", "date": "2026-12-14T21:40:00Z", "img": null, "comments": 28, "approx": false, "lang": null}, {"src": "ywn", "title": "SCAM ALERT: Over Half Of Online Shoppers Were Fraud Targets In Past Year, New Survey Finds", "link": "https://www.theyeshivaworld.com/news/israel-news/2636822/scam-alert-over-half-of-online-shoppers-were-fraud-targets-in-past-year-new-survey-finds.html", "date": "2026-12-14T20:10:00Z", "img": null, "comments": 9, "approx": false, "lang": null}, {"src": "monsey", "title": "ENOUGH IS ENOUGH: Another String Of Burglaries Hits Monsey Over Shabbos Chanukah", "link": "https://monseyscoop.com/enough-is-enough-another-string-of-burglaries-hits-monsey-over-shabbos-chanukah-raising-serious-questions-about-criminal-justice-system/", "date": "2026-12-14T02:38:40Z", "img": "https://monseyscoop.com/wp-content/uploads/2026/12/IMG-20261213-WA1628.jpg", "comments": 5, "approx": false, "lang": null}, {"src": "monsey", "title": "Thiells Fire Department Responds To Two-Vehicle MVA With Reported Injuries", "link": "https://monseyscoop.com/thiells-fire-department-responds-to-two-vehicle-mva-with-reported-injuries/", "date": "2026-12-14T01:46:34Z", "img": null, "comments": 0, "approx": false, "lang": null}, {"src": "monsey", "title": "Grand Double Hachnosas Sifrei Torah and Chanukas HaBayis of New Bais Medrash Ohr Chaim in Monsey", "link": "https://monseyscoop.com/grand-double-hachnosas-sifrei-torah-and-chanukas-habayis-of-philanthropist-lazer-scheiners-new-bais-medrash-ohr-chaim-in-monsey-produced-by-yf-productions/", "date": "2026-12-14T00:55:28Z", "img": "https://monseyscoop.com/wp-content/uploads/2026/12/20261213194648_911-by_Batch-Watermark-Pro.jpg", "comments": null, "approx": false, "lang": null}, {"src": "tls", "title": "Schnall Bill Would Make New Jersey's Nonpublic School Busing Program Permanent", "link": "https://thelakewoodscoop.com/news/schnall-bill-would-make-new-jerseys-nonpublic-school-busing-program-permanent/", "date": "2026-12-14T21:30:00Z", "img": null, "comments": null, "approx": false, "lang": null}, {"src": "tls", "title": "PHOTOS: Chaveirim Arranges School Bus to Help Evacuate Rehab Facility During Toms River Fire", "link": "https://thelakewoodscoop.com/news/photos-chaveirim-arranges-school-bus-to-help-evacuate-rehab-facility-during-toms-river-fire/", "date": "2026-12-14T20:35:00Z", "img": null, "comments": null, "approx": false, "lang": null}, {"src": "tls", "title": "Lakewood Reported 15% Fewer Violent Crimes in 2025, FBI Data Show", "link": "https://thelakewoodscoop.com/news/lakewood-reported-15-fewer-violent-crimes-in-2025-fbi-data-show/", "date": "2026-12-14T19:40:00Z", "img": null, "comments": null, "approx": false, "lang": null}, {"src": "tls", "title": "WATCH LIVE: An Evening of Bitachon With Rabbi Sholom Mordechai Rubashkin in Lakewood", "link": "https://thelakewoodscoop.com/news/watch-live-an-evening-of-bitachon-with-rabbi-sholom-mordechai-rubashkin-underway-in-lakewood/", "date": "2026-12-14T18:45:00Z", "img": null, "comments": null, "approx": false, "lang": null}, {"src": "tls", "title": "TRAFFIC ALERT: Clover Street Closed Between Route 88 and Cedar Bridge Avenue Due to Downed Pole", "link": "https://thelakewoodscoop.com/news/traffic-alert-clover-street-closed-between-route-88-and-cedar-bridge-avenue-due-to-downed-pole-2/", "date": "2026-12-14T17:50:00Z", "img": null, "comments": null, "approx": false, "lang": null}, {"src": "tls", "title": "Trust, But Verify: Critical Asifa on Investment Risks Set for December 15", "link": "https://thelakewoodscoop.com/news/3-days-away-trust-but-verify-critical-asifa-on-investment-risks-set-for-december-15-register-free-here/", "date": "2026-12-14T16:55:00Z", "img": null, "comments": null, "approx": false, "lang": null}, {"src": "bhol", "title": "טראמפ הכריז: ארה\"ב תמכור לטורקיה מטוסי F-35 מתקדמים", "link": "https://www.bhol.co.il/news/1747488", "date": "2026-12-14T23:10:00Z", "img": null, "comments": null, "approx": false, "lang": "he"}, {"src": "bhol", "title": "גולדקנופף בטקס חילופי השרים: זו הסיבה שהצטרפנו לממשלה", "link": "https://www.bhol.co.il/news/1747486", "date": "2026-12-14T22:49:00Z", "img": null, "comments": null, "approx": false, "lang": "he"}, {"src": "bhol", "title": "הקלטות רונן בר מציתות עימות עם נתניהו: \"ניסיון לעוות את האמת\"", "link": "https://www.bhol.co.il/news/1747481", "date": "2026-12-14T22:28:00Z", "img": null, "comments": null, "approx": false, "lang": "he"}, {"src": "bhol", "title": "היסטוריה: מלך מרוקו אישר מינוי שגרירה ראשונה לישראל", "link": "https://www.bhol.co.il/news/1747478", "date": "2026-12-14T22:07:00Z", "img": null, "comments": null, "approx": false, "lang": "he"}, {"src": "bhol", "title": "התחדשות בנדבורנה ירושלים: פארענצ'עס לילדים ומעות חנוכה לבחורי החבורות", "link": "https://www.bhol.co.il/news/1747487", "date": "2026-12-14T21:46:00Z", "img": null, "comments": null, "approx": false, "lang": "he"}, {"src": "bhol", "title": "יקר פה? אולי בקרוב גם הזבל יעלה לכם כסף", "link": "https://www.bhol.co.il/news/1747470", "date": "2026-12-14T21:25:00Z", "img": null, "comments": null, "approx": false, "lang": "he"}, {"src": "cbnu", "title": "Munkatcher Rebbe Criticizes Thursday Night Cholent Trend", "link": "https://cbnunfiltered.com/munkatcher-rebbe-criticizes-thursday-night-cholent-trend/", "date": "2026-12-14T23:35:00Z", "img": "https://i0.wp.com/cbnunfiltered.com/wp-content/uploads/2026/12/whatsapp-media-1797293044.webp", "comments": null, "approx": false, "lang": null}, {"src": "cbnu", "title": "Congress Ends 53-Year Ban on Supersonic Flights Over Land", "link": "https://cbnunfiltered.com/congress-ends-53-year-ban-on-supersonic-flights-over-land/", "date": "2026-12-14T23:10:00Z", "img": "https://i0.wp.com/cbnunfiltered.com/wp-content/uploads/2026/12/whatsapp-media-1797291992.webp", "comments": null, "approx": false, "lang": null}, {"src": "cbnu", "title": "Jerusalem High-Rise Fire Under Control; Several Victims Treated", "link": "https://cbnunfiltered.com/jerusalem-high-rise-fire-under-control-several-victims-treated-2/", "date": "2026-12-14T22:45:00Z", "img": "https://i0.wp.com/cbnunfiltered.com/wp-content/uploads/2026/12/cf-stream-thumb-6281539b09a1268fb1ea1d1a9ed397fc.webp", "comments": null, "approx": false, "lang": null}, {"src": "cbnu", "title": "Warren Buffett's Will Reveals Generous Bequests to Family and Employees", "link": "https://cbnunfiltered.com/warren-buffetts-will-reveals-generous-bequests-to-family-and-employees/", "date": "2026-12-14T22:20:00Z", "img": "https://i0.wp.com/cbnunfiltered.com/wp-content/uploads/2026/12/whatsapp-media-1797289843.webp", "comments": null, "approx": false, "lang": null}, {"src": "cbnu", "title": "Israel to Allow 4,000 Gaza Police Recruits to Train in Egypt", "link": "https://cbnunfiltered.com/israel-to-allow-4000-gaza-police-recruits-to-train-in-egypt/", "date": "2026-12-14T21:55:00Z", "img": "https://i0.wp.com/cbnunfiltered.com/wp-content/uploads/2026/12/whatsapp-media-1797287644.webp", "comments": null, "approx": false, "lang": null}, {"src": "cbnu", "title": "New Footage Released in Subway Attack Case of Jacky Liang", "link": "https://cbnunfiltered.com/new-footage-released-in-subway-attack-case-of-jacky-liang/", "date": "2026-12-14T21:30:00Z", "img": "https://i0.wp.com/cbnunfiltered.com/wp-content/uploads/2026/12/cf-stream-thumb-add301d929a89760aada4ef6ace711c7.webp", "comments": null, "approx": false, "lang": null}], "pods": [{"id": "lchaim", "name": "Living Lchaim", "items": [{"title": "Everyone Thought I Was Inspiring... But My Life Was a Lie", "link": "https://www.youtube.com/watch?v=qzhzaboLA-I", "date": "2026-12-14T15:00:00Z", "yt": "qzhzaboLA-I", "img": "https://i.ytimg.com/vi/qzhzaboLA-I/hqdefault.jpg"}]}, {"id": "km", "name": "Kosher Money", "items": [{"title": "Want to Create Generational Wealth? Follow This Timeless Blueprint | Episode 58", "link": "https://www.youtube.com/watch?v=TuE78hhzrfA", "date": "2026-12-11T15:00:00Z", "yt": "TuE78hhzrfA", "img": "https://i.ytimg.com/vi/TuE78hhzrfA/hqdefault.jpg"}]}, {"id": "mp", "name": "Meaningful People", "items": [{"title": "He Was Gambling Behind Her Back", "link": "https://www.youtube.com/watch?v=CQJihAgfARo", "date": "2026-12-13T15:00:00Z", "yt": "CQJihAgfARo", "img": "https://i.ytimg.com/vi/CQJihAgfARo/hqdefault.jpg"}]}, {"id": "btb", "name": "Behind the Bima", "items": [{"title": "#171: Rabbi Chaim Wolfson, Rosh Yeshiva of Yerucham", "link": "https://www.youtube.com/watch?v=NPBffOSL4Ck", "date": "2026-12-09T15:00:00Z", "yt": "NPBffOSL4Ck", "img": "https://i.ytimg.com/vi/NPBffOSL4Ck/hqdefault.jpg"}]}, {"id": "breitowitz", "name": "The Q&A with Rabbi Breitowitz", "items": [{"title": "Q&A: Musical Slichos, Shofar on Shabbos & the Messianic Process", "link": "https://podcasts.apple.com/au/podcast/q-a-musical-slichos-shofar-on-shabbos-the-messianic-process/id1479338239?i=1000788875261", "date": "2026-12-08T15:00:00Z", "yt": null, "img": null}]}, {"id": "emunah", "name": "Daily Emunah with Rabbi David Ashear", "items": [{"title": "Today's Daily Emunah", "link": "https://podcasts.apple.com/us/podcast/living-emunah/id1403815619", "date": "2026-12-14T11:00:00Z", "yt": null, "img": null}]}, {"id": "jhs", "name": "Jewish History Soundbites", "items": [{"title": "The 1848 Revolutions & the Jewish People, Part I", "link": "https://jsoundbites.podbean.com/e/the-1848-revolutions-the-jewish-people-part-i/", "date": "2026-12-14T20:15:00Z", "yt": null, "img": null}, {"title": "Tourbites: Lodz", "link": "https://jsoundbites.podbean.com/e/tourbites-lodz/", "date": "2026-12-05T15:00:00Z", "yt": null, "img": null}]}, {"id": "ribner", "name": "Rav Gershon Ribner", "items": [{"title": "Latest shiur from Rav Gershon Ribner", "link": "https://podcasts.apple.com/us/podcast/rav-gershon-ribner/id1565409987", "date": "2026-12-12T15:00:00Z", "yt": null, "img": null}]}], "deals": [{"title": "Ends Today! Abercrombie Kids Sale: Up To 50% Off, Plus Stack 2 Extra 15% Discounts!", "link": "https://www.dansdeals.com/shopping-deals/apparel-deals/clothing/abercrombie-kids-sale-up-to-50-off-plus-stack-2-extra-15-discounts-boys-suit-blazer-for-43-35-puffer-jackets-from-36-10-and-more/", "date": "2026-12-14T22:51:35Z", "comments": 1, "cats": ["Clothing", "Shopping"]}, {"title": "Buy A $100 Visa Gift Card With No Fees From Amazon, Plus No Rush Shipping Credit!", "link": "https://www.dansdeals.com/shopping-deals/amazon/buy-a-100-visa-gift-card-with-no-fees-from-amazon/", "date": "2026-12-14T21:20:19Z", "comments": 15, "cats": ["Amazon"]}, {"title": "[Offers Ending Soon!] Ultimate Guide To Bank Points Transfers; Including All Current Bonuses And Transfer Times!", "link": "https://www.dansdeals.com/points-travel/ultimate-guide-bank-points-transfer-airline-hotel-partners-plus-breakdown-long-transfers-take/", "date": "2026-12-14T20:48:22Z", "comments": 223, "cats": ["Credit Cards", "Travel"]}, {"title": "Ends Today! Enter To Win 1 Million Alaska Atmos Points Plus Cash For The Taxes, Or One Of 90 Prizes Of 100K Points", "link": "https://www.dansdeals.com/points-travel/milespoints/enter-to-win-one-of-10-packages-of-1-million-alaska-atmos-points-plus-cash-for-the-taxes-here-is-what-you-can-book-if-you-win/", "date": "2026-12-14T20:30:13Z", "comments": 32, "cats": ["Miles & Points", "Alaska"]}, {"title": "Targeted: Claim A Free Year Of Target Circle 360!", "link": "https://www.dansdeals.com/more/free-stuff/targeted-claim-a-free-year-of-target-circle-360/", "date": "2026-12-14T20:02:21Z", "comments": 11, "cats": ["Target", "Free Stuff"]}, {"title": "[Ends Today!] Chase Sapphire Reserve 10th Anniversary Offers: Fly Free On JSX, Plus Enter To Win 5 Million Points!", "link": "https://www.dansdeals.com/credit-cards/sapphire-reserve-10th-anniversary-offers-fly-free-on-jsx-and-save-big-on-travel-offers-plus-enter-to-win-5-million-points/", "date": "2026-12-14T18:30:23Z", "comments": 35, "cats": ["Miles & Points", "Credit Cards"]}, {"title": "Earn As High As 175,000 Welcome Bonus Points On The AMEX Consumer Platinum Card", "link": "https://www.dansdeals.com/credit-cards/fantastic-newly-refreshed-amex-consumer-platinum-card-now-earn-as-high-as-175000-welcome-bonus-points-and-awesome-new-benefits-offering-over-3500-value/", "date": "2026-12-14T18:10:38Z", "comments": 182, "cats": ["Miles & Points", "Credit Cards"]}, {"title": "Absurd: Despite Tourism To Israel Being Down 75%, Israel's Tax Authority Hopes To Make It Much More Expensive To Visit", "link": "https://www.dansdeals.com/airfare-deals/israel-flights/absurd-despite-tourism-to-israel-being-down-75-israels-tax-authority-hopes-to-make-it-much-more-expensive-to-visit-next-year/", "date": "2026-12-14T16:55:38Z", "comments": 30, "cats": ["Israel", "Israel Flights"]}, {"title": "Prime Members: Save 35% On Huggies Diapers And Wipes, Plus Earn $35 In Amazon Credits", "link": "https://www.dansdeals.com/shopping-deals/amazon/prime-members-save-big-with-stacking-discounts-on-diapers-save-35-on-huggies-diapers-and-wipes-plus-earn-35-in-amazon-credits-when-you-spend-100-from-amazon/", "date": "2026-12-14T19:23:27Z", "comments": 1, "cats": ["Amazon"]}, {"title": "Save An Extra 10% On Milwaukee And DEWALT Tools From Woot!", "link": "https://www.dansdeals.com/shopping-deals/woot/save-an-extra-10-on-milwaukee-and-dewalt-tools-from-woot-milwaukee-m18-sawzall-for-just-119-69-dewalt-20v-max-5ah-battery-for-just-61-19-and-more/", "date": "2026-12-14T21:12:10Z", "comments": 0, "cats": ["Woot"]}, {"title": "6 Pack Of X-Sense Interconnected Smoke Detectors For $129.99 From Amazon", "link": "https://www.dansdeals.com/shopping-deals/amazon/6-pack-of-x-sense-interconnected-smoke-detectors-with-10-year-battery-for-129-99-from-amazon/", "date": "2026-12-14T16:55:00Z", "comments": 0, "cats": ["Amazon", "Advertisement"]}]};
+// ===== ADVERTISERS: add an official banner image URL in img (wide, about 1200x200) to show their artwork instead of the built-in design =====
+const ADS=[
+ {id:'artscroll',name:'ArtScroll',line:'Chumashim, siddurim, the Schottenstein Talmud and thousands of Jewish books.',cta:'Shop artscroll.com',url:'https://www.artscroll.com/',c:['#0e1a33','#1f3a6b'],a:'#e2b93b',kind:'books',img:''},
+ {id:'ibs',name:'Israel Bookshop',line:'Jewish books, seforim and gifts for the whole family.',cta:'Visit israelbookshop.com',url:'https://www.israelbookshop.com/',c:['#06384d','#0e6f8f'],a:'#7dd3fc',kind:'books',img:''},
+ {id:'gg',name:'Gourmet Glatt',line:'Premium kosher supermarkets across New York and New Jersey. Shop in store or online.',cta:'Shop Gourmet Glatt',url:'https://gourmetglatt.com/',c:['#0f3320','#1d5c39'],a:'#f5c46b',kind:'grocery',img:''},
+ {id:'bingo',name:'Bingo Wholesale',line:'The kosher big-box grocery for families, in Brooklyn, Lakewood and Rockland.',cta:'Visit bingowholesale.com',url:'https://www.bingowholesale.com/',c:['#8f1111','#d62828'],a:'#fde047',kind:'grocery',img:''}];
+const SRC={ywn:['Yeshiva World','#4f7cff'],vin:['VIN News','#ff4d6d'],matzav:['Matzav','#22c3e6'],tls:['Lakewood Scoop','#34d399'],monsey:['Monsey Scoop','#fbbf24'],florida:['Florida Scoop','#fb923c'],cbnu:['CBN Unfiltered','#2dd4bf'],bhol:['Behadrei Haredim','#f43f5e']};
+const POD={lchaim:'#f59e0b',km:'#22c55e',mp:'#14b8a6',btb:'#f97316',breitowitz:'#4f7cff',emunah:'#a78bfa',jhs:'#eab308',ribner:'#94a3b8'};
+const IC={home:'<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',news:'<path d="M4 5h13v14a2 2 0 0 0 2 2H6a2 2 0 0 1-2-2z"/><path d="M17 9h3v10a2 2 0 0 1-2 2"/><path d="M7 9h7M7 13h7M7 17h4"/>',israel:'<path d="M12 3 20 17H4z"/><path d="M12 21 4 7h16z"/>',community:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',podcasts:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',imamother:'<path d="M4 5h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M20 9h0a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-1v3l-4-3h-3"/>',deals:'<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/>'};
+const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const TABS=[['home','Home'],['news','News'],['israel','Israel'],['community','Community','Local'],['podcasts','Podcasts'],['deals','Deals'],['tools','Tools']];
+const ISR=/israel|yerushalayim|jerusalem|eisenkot|netanyahu|idf|knesset|gaza|hezbollah|hamas|iran|chareidi|charedi|bnei brak|tel aviv|beit shemesh|morocco|october 7|shas|goldknopf/i;
+const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let D=null,live=false,loadedAt=0,nf='all',sortHot=true,qy='';
+const prevVisit=ld('shz.lastVisit',0);
+setTimeout(()=>sv('shz.lastVisit',Date.now()),8000);
+
+const ageH=d=>d?(Date.now()-new Date(d))/36e5:999;
+function ago(d,approx){if(approx)return 'Latest';if(!d)return '';const m=Math.round((Date.now()-new Date(d))/6e4);if(m<1)return 'just now';if(m<60)return m+'m ago';const h=Math.round(m/60);if(h<24)return h+'h ago';return Math.round(h/24)+'d ago'}
+const isNew=n=>prevVisit&&n.date&&!n.approx&&new Date(n.date).getTime()>prevVisit;
+const hot=n=>Math.pow((n.comments||0)+2,.75)/Math.pow(ageH(n.date)+2,1.35)*(n.img?1.15:1);
+const col=s=>(SRC[s]||['','#888'])[1],nm=s=>(SRC[s]||[s])[0];
+const src=s=>`<span class="src"><i style="background:${col(s)}"></i>${esc(nm(s))}</span>`;
+const fire=c=>c?`<span class="fire">🔥 ${c}</span>`:'';
+const he=n=>n.lang==='he'?' dir="rtl" lang="he"':'';
+const newTag=n=>isNew(n)?'<span class="new">NEW</span>':'';
+function photo(n,cls){const c=col(n.src),ini=esc(nm(n.src).replace(/[^A-Za-z֐-׿ ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,3).toUpperCase());
+  return `<div class="ph ${cls||''}" style="background:radial-gradient(120% 120% at 0% 0%,${c}cc,${c}33 45%,#0d0d16 80%)"><div class="ini">${ini}</div>${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</div>`}
+const out=(href,inner,cls,extra)=>`<a class="${cls}" href="${esc(href)}" target="_blank" rel="noopener"${extra||''}>${inner}</a>`;
+const card=(n,big)=>out(n.link,`${photo(n)}${src(n.src)}<div class="bd"${he(n)}><h4>${esc(n.title)}</h4><div class="meta"><span>${ago(n.date,n.approx)}</span>${fire(n.comments)}${newTag(n)}</div></div>`,'card'+(big?' big':''));
+const SIZES=['w2 h2','','','w2','','','h2','','','','','w2'];
+const tile=(n,i,pat)=>out(n.link,`${photo(n)}${src(n.src)}<div class="tx"${he(n)}><h4>${esc(n.title)}</h4><div class="meta"><span>${ago(n.date,n.approx)}</span>${fire(n.comments)}${newTag(n)}</div></div>`,'tile '+(pat?(pat[i%pat.length]||''):''),` style="--c:${col(n.src)}"`);
+const row=n=>out(n.link,`<h4>${esc(n.title)}</h4><div class="meta"><span>${ago(n.date,n.approx)}</span>${fire(n.comments)}${newTag(n)}</div>`,'row',he(n));
+const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+
+function ytEps(){const L=[];D.pods.forEach(p=>(p.items||[]).forEach(e=>{if(e.yt)L.push([p,e])}));return L.sort((a,b)=>byDate(a[1],b[1]))}
+let cur=null;
+function stage(list){if(!list.length)return '';const [p,e]=cur&&list.find(([,x])=>x.yt===cur)||list[0];
+  return `<div class="stage"><div class="now glass"><div class="pl" id="pl">${embed(e.yt,e.title,e.link,!!cur)}</div><div class="nowb"><span class="src"><i style="background:${POD[p.id]}"></i>${esc(p.name)}</span><h3 id="nowt">${esc(e.title)}</h3><div class="meta"><span>${ago(e.date)}</span><a href="${esc(e.link)}" target="_blank" rel="noopener" class="ytl">Open on YouTube ↗</a></div></div></div>
+  <div class="queue glass"><h4>Up next <small>${list.length} episodes</small></h4><div class="ql">${list.map(([q,x])=>`<button class="qi" data-yt="${esc(x.yt)}" aria-current="${x.yt===e.yt}"><span class="qt ph" style="background:${POD[q.id]}55">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span><b>${esc(x.title)}</b><small><i style="background:${POD[q.id]}"></i>${esc(q.name)} · ${ago(x.date)}</small></span></button>`).join('')}</div></div></div>`}
+function embed(id,title,link,auto){if(!live)return `<div class="poster"><img src="https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg" alt="" referrerpolicy="no-referrer" onerror="this.remove()"><span class="bigplay">${PLAY}</span><p>${esc(title)}<br><small>Plays right here on the live Shmoozly site</small></p></div>`;const og=/^https?:/.test(location.origin)?'&origin='+encodeURIComponent(location.origin):'';
+  return `<div class="fb"><p>${esc(title)}<br><a href="${esc(link)}" target="_blank" rel="noopener">Watch on YouTube</a></p></div><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${encodeURIComponent(id)}?rel=0&playsinline=1${auto?'&autoplay=1':''}${og}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe>`}
+function playInline(id){cur=id;const L=ytEps(),hit=L.find(([,x])=>x.yt===id);if(!hit)return;const [p,e]=hit,pl=document.getElementById('pl');
+  if(!pl){location.hash='#podcasts';return}
+  pl.innerHTML=embed(e.yt,e.title,e.link,true);document.getElementById('nowt').textContent=e.title;
+  const nb=pl.closest('.now').querySelector('.src');nb.innerHTML=`<i style="background:${POD[p.id]}"></i>${esc(p.name)}`;
+  document.querySelectorAll('.qi').forEach(b=>b.setAttribute('aria-current',String(b.dataset.yt===id)));
+  pl.scrollIntoView({behavior:'smooth',block:'center'})}
+function podCard(p,ep){const c=POD[p.id]||'#4f7cff',yt=ep.yt;
+  const th=`<div class="th ph" style="background:radial-gradient(120% 120% at 0% 0%,${c},${c}44 50%,#0d0d16 85%)"><div class="ini mic">${icon('podcasts')}</div>${ep.img?`<img src="${esc(ep.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="show"><i style="background:${c}"></i>${esc(p.name)}</span><span class="play${yt?'':' ext'}" aria-hidden="true">${yt?PLAY:EXT}</span></div>`;
+  const bd=`<div class="bd"><h4>${esc(ep.title)}</h4><div class="meta"><span>${ago(ep.date)}</span>${ep.dur?`<span>${esc(ep.dur)}</span>`:''}<span>${yt?'Plays here':'Opens in new tab'}</span>${newTag(ep)}</div></div>`;
+  return yt?`<button class="pod" data-yt="${esc(yt)}" data-t="${esc(ep.title)}" data-l="${esc(ep.link)}">${th}${bd}</button>`:out(ep.link,th+bd,'pod')}
+
+const ENDING=/ends today|final day|last day|expires|ending soon|today only/i;
+function bestDeals(){return (D.deals||[]).filter(x=>!(x.cats||[]).some(c=>/advertis|sponsor/i.test(c))&&ageH(x.date)<96)
+  .map(x=>({...x,score:((x.comments||0)+3)*(ENDING.test(x.title)?1.4:1)*(/free|price mistake|hot|\d{2}% off/i.test(x.title)?1.3:1)/Math.pow(ageH(x.date)+4,.9)}))
+  .sort((a,b)=>b.score-a.score)}
+const dealBadge=x=>ENDING.test(x.title)?'⏰ Ending soon':/free/i.test(x.title)?'🎁 Freebie':(x.cats||[]).some(c=>/credit|miles|points/i.test(c))?'✈️ Points':(x.cats||[]).some(c=>/travel|flight|israel/i.test(c))?'🧳 Travel':'🏷️ Deal';
+const dealCard=x=>out(x.link,`<span class="badge">${dealBadge(x)}</span><h4>${esc(x.title)}</h4><div class="dm"><span>${ago(x.date)}</span><span>💬 ${x.comments||0}</span></div>`,'deal');
+
+const byDate=(a,b)=>(b.date||'').localeCompare(a.date||'');
+function home(){
+  const N=D.news.slice(),hotList=N.slice().sort((a,b)=>hot(b)-hot(a));
+  const top=hotList.find(n=>n.img&&n.lang!=='he')||hotList[0];
+  const trend=hotList.filter(n=>n!==top).slice(0,5);
+  const just=N.filter(n=>n!==top&&!trend.includes(n)&&!n.approx).sort(byDate).slice(0,6);
+  const used=new Set([top,...trend,...just]),bySrc={};hotList.forEach(n=>{if(!used.has(n))(bySrc[n.src]=bySrc[n.src]||[]).push(n)});
+  const order=Object.keys(bySrc).sort((a,b)=>hot(bySrc[b][0])-hot(bySrc[a][0])),tops=[];
+  for(let r=0;tops.length<8&&r<6;r++)for(const s2 of order){const n=bySrc[s2][r];if(n&&tops.length<8)tops.push(n)}
+  const fresh=D.pods.map(p=>p.items&&p.items[0]?[p,p.items[0]]:null).filter(Boolean).sort((a,b)=>byDate(a[1],b[1]));
+  const nNew=N.filter(isNew).length,day=N.filter(n=>ageH(n.date)<24).length,week=fresh.filter(([,e])=>ageH(e.date)<168).length,bd=bestDeals();
+  let h='';
+  if(nNew)h+=`<div class="newbar">✨ ${nNew} new ${nNew===1?'story':'stories'} since your last visit</div>`;
+  h+=`<div class="bento">`;
+  if(top)h+=out(top.link,`${photo(top)}<div class="tx"${he(top)}><div class="meta">${src(top.src)}<span style="color:#fff;font-weight:600">Top story · ${ago(top.date,top.approx)}</span>${fire(top.comments)}</div><h3>${esc(top.title)}</h3></div>`,'hero');
+  h+=`<aside class="trend glass"><h2>Trending <small>🔥 Hot now</small></h2>${trend.map((n,i)=>out(n.link,`<span class="n">${i+1}</span><div${he(n)}><h4>${esc(n.title)}</h4><div class="meta"><span><i class="sd" style="background:${col(n.src)}"></i> ${esc(nm(n.src))}</span><span>${ago(n.date,n.approx)}</span>${fire(n.comments)}</div></div>`,'tr')).join('')}</aside>`;
+  h+=`<aside class="justin glass"><h2>Just in <small>● Live</small></h2>${just.map(n=>out(n.link,`<h4>${esc(n.title)}</h4><div class="meta"><span><i style="background:${col(n.src)}"></i> ${esc(nm(n.src))}</span><span>${ago(n.date)}</span>${newTag(n)}</div>`,'ji',he(n))).join('')}</aside>`;
+  h+=`<div class="tops"><div class="tops-h"><h2>Top headlines</h2><span>From every site, hottest first</span></div><div class="mosaic">${tops.map((n,i)=>tile(n,i,['w2 h2','','','','','w2','',''])).join('')}</div></div>`;
+  h+=`<div class="stat"><h3>Today on Shmoozly</h3><div class="nums"><div><b>${day}</b><span>stories in 24 hours</span></div><div><b>${nNew||Object.values(SRC).length}</b><span>${nNew?'new since your visit':'news sources'}</span></div><div><b>${week}</b><span>fresh episodes</span></div><div><b>${Math.min(bd.length,12)}</b><span>top deals</span></div></div></div>`;
+  if(bd.length)h+=`<div class="dealt"><div class="sech"><div><span class="ddl">DansDeals</span><h2>Best deals right now</h2></div><a class="more" href="#deals">All DansDeals →</a></div><div class="dg">${bd.slice(0,3).map(dealCard).join('')}</div></div>`;
+  h+=`</div>`;
+  h+=`<section class="sec" id="zmBox"></section>`;
+  h+=`<div class="sec">${adPair('grocery')}</div>`;
+  h+=`<section class="sec"><div class="sech"><div><h2>Watch &amp; listen</h2><p>The newest episodes, playing right here on Shmoozly</p></div><a class="more" href="#podcasts">All podcasts →</a></div>${stage(ytEps())}<div class="rail" style="margin-top:16px">${fresh.filter(([,e])=>!e.yt).map(([p,e])=>podCard(p,e)).join('')}</div></section>`;
+  h+=`<div class="sec">${adPair('books')}</div>`;
+  h+=imaSec();
+  h+=`<section class="sec"><div class="sech"><div><h2>Every site, right now</h2><p>The latest from each source</p></div><a class="more" href="#news">All headlines →</a></div><div class="cols">${Object.keys(SRC).map(s=>srcCol(s,4)).join('')}${ddCol()}</div></section>`;
+  return h}
+const ddCol=()=>{const B=bestDeals().slice(0,4);return B.length?`<div class="col"><div class="ch"><i style="background:#ffcf3f"></i>DansDeals</div>${B.map(x=>out(x.link,`<h4>${esc(x.title)}</h4><div class="meta"><span>${ago(x.date)}</span><span>💬 ${x.comments||0}</span></div>`,'row')).join('')}</div>`:''};
+const ADI={books:'<path d="M4 19V5a2 2 0 0 1 2-2h5v18H6a2 2 0 0 1-2-2z"/><path d="M11 3h4l5 17-4 1-5-16"/><path d="M7 7h1M7 11h1"/>',grocery:'<path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>'};
+function adBox(a,cls){const art=a.img?`<img class="adimg" src="${esc(a.img)}" alt="${esc(a.name)}" loading="lazy">`:
+  `<div class="adin" style="background:linear-gradient(120deg,${a.c[0]},${a.c[1]})"><svg class="adart" viewBox="0 0 24 24" fill="none" stroke="${a.a}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ADI[a.kind]}</svg><div class="adtx"><b style="color:${a.a}">${esc(a.name)}</b><span>${esc(a.line)}</span></div><span class="adcta" style="background:${a.a};color:${a.c[0]}">${esc(a.cta)} ↗</span></div>`;
+  return `<a class="ad ${cls||''}" href="${esc(a.url)}" target="_blank" rel="sponsored noopener" data-ad="${a.id}"><span class="adtag">Ad</span>${art}</a>`}
+const nativeAd=o=>{const a=ADS[(adI+1+o)%ADS.length];return `<a class="tile nat" style="--c:${a.a}" href="${esc(a.url)}" target="_blank" rel="sponsored noopener"><div class="ph" style="background:linear-gradient(135deg,${a.c[0]},${a.c[1]})">${a.img?`<img src="${esc(a.img)}" alt="" loading="lazy">`:`<svg class="natart" viewBox="0 0 24 24" fill="none" stroke="${a.a}" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ADI[a.kind]}</svg>`}</div><span class="src"><i style="background:${a.a}"></i>Sponsored</span><div class="tx"><h4>${esc(a.name)}</h4><div class="meta"><span style="color:${a.a};font-weight:700">${esc(a.cta)} ↗</span></div></div></a>`};
+function leader(){return `<div class="lead" id="lead">${ADS.map((a,i)=>adBox(a,i===adI?'on':'')).join('')}</div>`}
+let adI=Math.floor(Math.random()*ADS.length);
+const adPair=k=>`<div class="adpair">${ADS.filter(a=>a.kind===k).map(a=>adBox(a)).join('')}</div>`;
+function srcCol(s,k){const items=D.news.filter(n=>n.src===s).sort(byDate).slice(0,k);
+  return `<div class="col" style="--c:${col(s)}"><div class="ch"><i style="background:${col(s)}"></i>${esc(nm(s))}</div>${items.length?items.map(row).join(''):`<div class="empty">${s==='florida'?'Florida Scoop does not publish a public news feed yet. Stories will appear here automatically if one is added.':'No stories right now. Check back soon.'}</div>`}</div>`}
+function newsView(title,sub,list,keys){
+  let L=list.filter(n=>(nf==='all'||n.src===nf)&&(!qy||n.title.toLowerCase().includes(qy)));
+  L.sort(sortHot?(a,b)=>hot(b)-hot(a):byDate);
+  return `<div class="sech"><div><h2>${title}</h2><p>${sub}</p></div><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search headlines" value="${esc(qy)}" aria-label="Search headlines"></label></div>
+  <div class="ctrl"><div class="seg"><button data-sort="hot" aria-pressed="${sortHot}">🔥 Hottest</button><button data-sort="new" aria-pressed="${!sortHot}">Latest</button></div>
+  <div class="chips"><button data-src="all" aria-pressed="${nf==='all'}">All</button>${keys.map(s=>`<button data-src="${s}" aria-pressed="${nf===s}"><i style="background:${col(s)}"></i>${esc(nm(s))}</button>`).join('')}</div></div>
+  ${L.length?`<div class="mosaic">${L.map((n,i)=>tile(n,i,qy?null:SIZES)+(i===4?nativeAd(0):i===12?nativeAd(1):'')).join('')}</div>`:'<p class="empty">No headlines match.</p>'}`}
+function podcasts(){return `<div class="sech"><div><h2>Podcasts</h2><p>Only the newest episodes. YouTube episodes play right here; the rest open in a new tab.</p></div></div>${stage(ytEps())}<div style="height:40px"></div>`+
+  D.pods.slice().sort((a,b)=>byDate(a.items[0]||{},b.items[0]||{})).map(p=>`<div class="show"><h3><i style="background:${POD[p.id]}"></i>${esc(p.name)} <small>${p.items[0]?'latest '+ago(p.items[0].date):'no recent episodes'}</small></h3>${p.items.length?`<div class="rail">${p.items.map(e=>podCard(p,e)).join('')}</div>`:'<p class="empty">Nothing new right now.</p>'}</div>`).join('')}
+function dealsView(){const B=bestDeals(),end=B.filter(x=>ENDING.test(x.title)).slice(0,4);
+  return `<div class="sech"><div><h2>DansDeals</h2><p>Only the top deals, ranked by buzz and freshness. Ads are left out.</p></div></div>
+  ${end.length?`<section class="dealbig"><div class="sech"><h2>⏰ Ending soon</h2></div><div class="dg">${end.map(dealCard).join('')}</div></section>`:''}
+  <div class="rank">${B.slice(0,12).map((x,i)=>out(x.link,`<span class="n">${i+1}</span><div><h4>${esc(x.title)}</h4><div class="meta"><span>${ago(x.date)}</span><span>💬 ${x.comments||0} comments</span>${(x.cats||[]).slice(0,2).map(c=>`<span>${esc(c)}</span>`).join('')}</div></div><span class="go">Get deal ↗</span>`,'rk')).join('')}</div>`}
+
+function route(){const r=(location.hash.replace('#','')||'home').toLowerCase();return TABS.some(t=>t[0]===r)?r:'home'}
+function render(){
+  if(!D)return;const r=route(),M=document.getElementById('main');
+  const nav=sh=>TABS.map(([k,l,s2])=>`<a href="#${k}"${k===r?' aria-current="page"':''}><span>${sh&&s2||l}</span></a>`).join('');
+  document.getElementById('tabs').innerHTML=nav(0);document.getElementById('bnav').innerHTML=nav(1);
+  const N=D.news,note=live?'':`<div class="notice">👀 You're looking at a saved sample from December 14. On the live site everything loads fresh and refreshes every 15 minutes.</div>`;
+  let h='';
+  if(r==='home')h=home();
+  else if(r==='news')h=newsView('All the news','Every headline from every site',N,Object.keys(SRC));
+  else if(r==='israel')h=newsView('Israel','Behadrei Haredim and Israel stories from every site',N.filter(n=>n.src==='bhol'||ISR.test(n.title)),['bhol','cbnu','ywn','vin','matzav']);
+  else if(r==='community')h=`<div class="sech"><div><h2>Community</h2><p>Local news from Lakewood, Monsey and Florida</p></div></div><div class="cols">${['tls','monsey','florida'].map(s=>srcCol(s,15)).join('')}</div>`;
+  else if(r==='imamother')h=imaView();
+  else if(r==='podcasts')h=podcasts();
+  else if(r==='deals')h=dealsView();
+  else if(r==='tools')h=`<div class="sech"><div><h2>Tools</h2><p>Zmanim, today's learning, a Hebrew date converter, Hebrew birthdays and yahrzeits, and what's coming up on the Jewish calendar</p></div></div><section id="zmBox"></section><section class="sec" id="toolsBox"></section>`;
+  M.innerHTML=note+leader()+h;paintZm();paintTools();
+  const L=N.slice().sort(byDate).slice(0,14),t=L.map(n=>`<a href="${esc(n.link)}" target="_blank" rel="noopener"${he(n)}><span style="background:${col(n.src)}"></span>${esc(n.title)}</a>`).join('');
+  const tk=document.getElementById('tick');tk.innerHTML=t+t;requestAnimationFrame(()=>{tk.style.animationDuration=Math.max(120,Math.round(tk.scrollWidth/2/32))+'s'});
+  const q=document.getElementById('q');if(q)q.oninput=e=>{qy=e.target.value.trim().toLowerCase();const p=e.target.selectionStart;render();const q2=document.getElementById('q');q2.focus();try{q2.setSelectionRange(p,p)}catch(_){}};
+}
+document.getElementById('main').addEventListener('click',e=>{
+  const s=e.target.closest('[data-sort]');if(s){sortHot=s.dataset.sort==='hot';render();return}
+  const f=e.target.closest('[data-src]');if(f){nf=f.dataset.src;render();return}
+  const p=e.target.closest('[data-yt]');if(p)playInline(p.dataset.yt);
+});
+addEventListener('hashchange',()=>{nf='all';qy='';render();if(cur&&route()==='podcasts'){const pl=document.getElementById('pl');if(pl){pl.innerHTML=pl.innerHTML.replace('?rel=0','?autoplay=1&rel=0');pl.scrollIntoView({block:'center'});return}}scrollTo({top:0})});
+const PLACES=[['Lakewood, NJ',40.0821,-74.2097,'America/New_York'],['Brooklyn, NY',40.625,-73.976,'America/New_York'],['Monsey, NY',41.1112,-74.0685,'America/New_York'],['Five Towns, NY',40.6265,-73.7296,'America/New_York'],['Miami Beach, FL',25.81,-80.13,'America/New_York'],['Baltimore, MD',39.36,-76.7,'America/New_York'],['Toronto, ON',43.728,-79.429,'America/Toronto'],['Jerusalem',31.7683,35.2137,'Asia/Jerusalem',1],['Bnei Brak',32.0807,34.8338,'Asia/Jerusalem',1]];
+let zmOpen=ld('shz.zmOpen',false),lrOpen=ld('shz.lrOpen',false);
+let place=ld('shz.place',null)||{name:'Lakewood, NJ',lat:40.0821,lon:-74.2097,tz:'America/New_York',il:false},zmMsg='',heb=false;
+const LEARN=[['dafyomi','Daf Yomi','#4f7cff'],['yerushalmi-vilna','Yerushalmi Yomi','#8b5cf6'],['mishnayomi','Mishna Yomis','#14b8a6'],['rambam1','Rambam','#f59e0b'],['nachyomi','Nach Yomi','#ec4899'],['tanakhyomi','Tanach Yomi','#22c55e'],['psalms','Tehillim','#f97316'],['chofetzchaim','Chofetz Chaim','#06b6d4'],['shemirathalashon','Shmiras HaLashon','#a78bfa'],['dafweekly','Daf a Week','#eab308']];
+const tfmt=(t,tz)=>t&&!isNaN(t)?t.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz}):'–';
+function untilTxt(t){const m=Math.round((t-Date.now())/6e4);return m<60?`in ${m} min`:`in ${Math.floor(m/60)}h ${m%60}m`}
+function zmData(){const {Location,Zmanim,HDate,HebrewCalendar,flags}=hebcal,now=new Date();
+  const loc=new Location(place.lat,place.lon,!!place.il,place.tz,place.name,place.il?'IL':'US'),z=new Zmanim(loc,now,false);
+  const call=(f,...a)=>typeof z[f]==='function'?z[f](...a):null;
+  const list=[['Alos HaShachar','alotHaShachar'],['Misheyakir','misheyakir'],['Netz HaChama','sunrise'],['Sof Zman Shma (MGA)','sofZmanShmaMGA'],['Sof Zman Shma (GRA)','sofZmanShma'],['Sof Zman Tefillah','sofZmanTfilla'],['Chatzos','chatzot'],['Mincha Gedola','minchaGedola'],['Mincha Ketana','minchaKetana'],['Plag HaMincha','plagHaMincha'],['Shkiah','sunset'],['Tzeis HaKochavim','tzeit']].map(([l,f])=>[l,call(f)]).filter(x=>x[1]&&!isNaN(x[1]));
+  let hd=new HDate(now);const sunset=call('sunset');if(sunset&&now>sunset)hd=hd.next();
+  const ev=HebrewCalendar.calendar({start:now,end:new Date(now.getTime()+8*864e5),location:loc,candlelighting:true,sedrot:true,il:!!place.il,noHolidays:false});
+  const cl=ev.find(e=>e.getDesc&&e.getDesc()==='Candle lighting'),hv=ev.find(e=>e.getDesc&&e.getDesc()==='Havdalah'&&(!cl||e.eventTime>cl.eventTime)),pa=ev.find(e=>e.getFlags()&flags.PARSHA_HASHAVUA);
+  return {list,next:list.find(x=>x[1]>now),hd,cl:cl&&cl.eventTime,hv:hv&&hv.eventTime,parsha:pa&&pa.render('en')}}
+function paintZm(){const B=document.getElementById('zmBox');if(!B)return;
+  if(!heb){B.innerHTML='<p class="empty">Loading zmanim and today\'s learning…</p>';return}
+  let d;try{d=zmData()}catch(e){B.innerHTML='<p class="empty">Zmanim could not be calculated for this location.</p>';return}
+  const tz=place.tz,hd=d.hd;
+  B.innerHTML=`<details class="zm" id="zmD"${zmOpen?' open':''}><summary class="zmh"><div><span class="kick">Zmanim</span><h2>${esc(place.name)}</h2><p>${esc(hd.render('en'))} · <span lang="he" dir="rtl">${esc(hd.renderGematriya())}</span></p></div>
+   ${d.next?`<div class="nextz"><span>Next</span><b>${esc(d.next[0])}</b><em>${tfmt(d.next[1],tz)} · ${untilTxt(d.next[1])}</em></div>`:''}<span class="chev" aria-hidden="true"></span></summary>
+   <form class="zip" id="zipf"><input id="zipi" inputmode="numeric" maxlength="5" placeholder="Enter zip code" aria-label="Zip code" autocomplete="postal-code"><button>Get my zmanim</button><select id="zps" aria-label="Choose a city"><option value="">Or pick a city</option>${PLACES.map((p2,i)=>`<option value="${i}">${esc(p2[0])}</option>`).join('')}</select></form>${zmMsg?`<p class="zmsg">${esc(zmMsg)}</p>`:''}
+   <div class="zg">${d.list.map(([l,t])=>`<div class="zt${d.next&&d.next[0]===l?' on':''}${t<new Date()?' past':''}"><span>${esc(l)}</span><b>${tfmt(t,tz)}</b></div>`).join('')}</div>
+   ${d.cl||d.hv?`<div class="shab"><span class="kick">This Shabbos${d.parsha?' · '+esc(d.parsha):''}</span><div><b>${d.cl?tfmt(d.cl,tz):'–'}</b><small>Candle lighting${d.cl?' · '+d.cl.toLocaleDateString('en-US',{weekday:'short',timeZone:tz}):''}</small></div><div><b>${d.hv?tfmt(d.hv,tz):'–'}</b><small>Havdalah</small></div></div>`:''}
+   <p class="fine">Standard calculations from Hebcal. Follow your rav and your community's minhag.</p></details>
+   <details class="lrn" id="lrD"${lrOpen?' open':''}><summary class="lsum"><div><span class="kick">Daily learning</span><h2>Today's learning</h2><p class="lprev">${esc(learnPreview())}</p></div><span class="chev" aria-hidden="true"></span></summary><div class="lg">${learnTiles()}</div></details>`;
+  document.getElementById('zmD').ontoggle=e=>{zmOpen=e.target.open;sv('shz.zmOpen',zmOpen)};document.getElementById('lrD').ontoggle=e=>{lrOpen=e.target.open;sv('shz.lrOpen',lrOpen)};
+  const f=document.getElementById('zipf');f.onsubmit=e=>{e.preventDefault();lookupZip(document.getElementById('zipi').value.trim())};
+  document.getElementById('zps').onchange=e=>{const p2=PLACES[+e.target.value];if(!p2)return;place={name:p2[0],lat:p2[1],lon:p2[2],tz:p2[3],il:!!p2[4]};sv('shz.place',place);zmMsg='';paintZm()};
+}
+function learnPreview(){const {HDate,DailyLearning}=hebcal,hd=new HDate(new Date());return [['dafyomi','Daf Yomi'],['mishnayomi','Mishna Yomis']].map(([k,l])=>{try{const ev=DailyLearning.lookup(k,hd,!!place.il);return ev?l+': '+ev.render('en').replace(/^Daf Yomi:\s*/,''):''}catch(e){return ''}}).filter(Boolean).join(' · ')}
+function learnTiles(){const {HDate,DailyLearning}=hebcal,hd=new HDate(new Date());
+  return LEARN.map(([k,l,c])=>{let ev=null;try{ev=DailyLearning.lookup(k,hd,!!place.il)}catch(e){}if(!ev)return '';
+    const txt=ev.render('en').replace(/^[^:]*Yomi:\s*/,'').replace(/^Daf Yomi:\s*/,''),u=ev.url&&ev.url();
+    const inner=`<span class="lk" style="color:${c}">${esc(l)}</span><b>${esc(txt)}</b><small>${u?'Learn on Sefaria ↗':''}</small>`;
+    return u?out(u,inner,'lt',` style="--c:${c}"`):`<div class="lt" style="--c:${c}">${inner}</div>`}).join('')}
+async function lookupZip(zip){if(!/^\d{5}$/.test(zip)){zmMsg='Please enter a 5-digit US zip code.';paintZm();return}
+  zmMsg='Looking up '+zip+'…';paintZm();
+  try{const r=await fetch('/api/zmanim?zip='+zip);const j=await r.json();if(!r.ok||j.error)throw new Error(j.error||'x');place=j;sv('shz.place',place);zmMsg=''}
+  catch(e){zmMsg=live?(e.message&&e.message!=='x'?e.message:'We could not look up that zip code. Try again, or pick a city.'):'Zip code lookup works on the live Shmoozly site. For now, pick a city from the list.'}
+  paintZm()}
+const isoL=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const gfmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const pd=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+let bdMode='birthday',upFirst='',toolOpen=ld('shz.tools',{});
+const tOpen=k=>toolOpen[k]?' open':'',tSum=(k,kick,title,prev)=>`<details class="tool glass" data-t="${k}"${tOpen(k)}><summary class="tsum"><span class="kick">${kick}</span><h3>${title}</h3><p class="tprev">${esc(prev)}</p><span class="chev" aria-hidden="true"></span></summary><div class="tbody">`;
+function paintTools(){const T=document.getElementById('toolsBox');if(!T)return;
+  if(!heb){T.innerHTML='<p class="empty">Loading tools…</p>';return}
+  const {HDate}=hebcal,today=new Date(),hy=new HDate(today).getFullYear();
+  const upHTML=upcoming();
+  T.innerHTML=`<div class="tools3">
+   ${tSum('cv','Converter','Hebrew date converter','Today is '+new HDate(today).render('en'))}
+    <label class="fl">English date<input type="date" id="cvD" value="${isoL(today)}"></label>
+    <label class="chk"><input type="checkbox" id="cvS"> After sunset</label>
+    <div class="res" id="cvR"></div>
+    <div class="div"></div>
+    <span class="fl">Hebrew date</span><div class="hrow"><select id="hD" aria-label="Day">${Array.from({length:30},(_,i)=>`<option${i+1===new HDate(today).getDate()?' selected':''}>${i+1}</option>`).join('')}</select><select id="hM" aria-label="Month"></select><input id="hY" type="number" value="${hy}" aria-label="Year" min="3800" max="6000"></div>
+    <div class="res" id="hR"></div></div></details>
+   ${tSum('bd','Simchas and yahrzeits','Hebrew birthday and yahrzeit finder','Enter a date to see when it falls in the coming years')}
+    <div class="seg" id="bdSeg"><button data-bd="birthday" aria-pressed="${bdMode==='birthday'}">Birthday</button><button data-bd="yahrzeit" aria-pressed="${bdMode==='yahrzeit'}">Yahrzeit</button></div>
+    <label class="fl">${bdMode==='birthday'?'Date of birth':'Date of passing'}<input type="date" id="bdD" value="${isoL(new Date(today.getFullYear()-30,today.getMonth(),today.getDate()))}"></label>
+    <label class="chk"><input type="checkbox" id="bdS"> After sunset</label>
+    <div class="res" id="bdR"></div></div></details>
+   ${tSum('up','Jewish calendar','Coming up',upFirst?'Next: '+upFirst:'Yamim Tovim, fasts and Rosh Chodesh')}<div class="up">${upHTML}</div></div></details></div>`;
+  T.querySelectorAll('details.tool').forEach(d=>d.ontoggle=()=>{toolOpen[d.dataset.t]=d.open;sv('shz.tools',toolOpen)});
+  const q=id=>document.getElementById(id);
+  const fillM=()=>{const y=+q('hY').value||hy,leap=HDate.isLeapYear(y),ms=[7,8,9,10,11,12,...(leap?[13]:[]),1,2,3,4,5,6],cur=q('hM').value;
+    q('hM').innerHTML=ms.map(m=>`<option value="${m}">${esc(HDate.getMonthName(m,y))}</option>`).join('');if(cur&&ms.includes(+cur))q('hM').value=cur;else if(!cur)q('hM').value=String(new HDate(today).getMonth())};
+  const cv=()=>{const v=q('cvD').value;if(!v){q('cvR').textContent='';return}let d=pd(v);if(q('cvS').checked)d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);const h=new HDate(d);q('cvR').innerHTML=`<b>${esc(h.render('en'))}</b><span lang="he" dir="rtl">${esc(h.renderGematriya())}</span>`};
+  const hv=()=>{try{const y=+q('hY').value,m=+q('hM').value,d=+q('hD').value,mx=HDate.daysInMonth(m,y);if(d>mx){q('hR').innerHTML=`<span class="warn">${esc(HDate.getMonthName(m,y))} ${y} has only ${mx} days.</span>`;return}const g=new HDate(d,m,y).greg();q('hR').innerHTML=`<b>${gfmt(g)}</b><span>Starts the evening before, at sunset</span>`}catch(e){q('hR').innerHTML='<span class="warn">Please check the Hebrew date.</span>'}};
+  const bd=()=>{const v=q('bdD').value;if(!v){q('bdR').textContent='';return}let d=pd(v);if(q('bdS').checked)d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);
+    const h=new HDate(d),rows=[];for(let y=hy;y<hy+5;y++){const r=bdMode==='birthday'?hebcal.HebrewCalendar.getBirthdayOrAnniversary(y,h):hebcal.HebrewCalendar.getYahrzeit(y,h);if(r){const g=r.greg();if(g>=new Date(today.getFullYear(),today.getMonth(),today.getDate()))rows.push(`<li><b>${gfmt(g)}</b><span>${esc(r.render('en'))}</span></li>`)}if(rows.length>=4)break}
+    q('bdR').innerHTML=`<div class="hd">Hebrew date: <b>${esc(h.render('en'))}</b> · <span lang="he" dir="rtl">${esc(h.renderGematriya())}</span></div><p class="nx">${bdMode==='birthday'?'Next Hebrew birthdays':'Next yahrzeits'} <small>(${bdMode==='yahrzeit'?'observed from sunset the evening before':'begins at sunset the evening before'})</small></p><ul>${rows.join('')}</ul>`};
+  q('cvD').oninput=cv;q('cvS').onchange=cv;q('hY').oninput=()=>{fillM();hv()};q('hM').onchange=hv;q('hD').onchange=hv;q('bdD').oninput=bd;q('bdS').onchange=bd;
+  q('bdSeg').onclick=e=>{const b=e.target.closest('[data-bd]');if(!b)return;bdMode=b.dataset.bd;paintTools()};
+  fillM();cv();hv();bd()}
+function upcoming(){const {HebrewCalendar,flags}=hebcal,now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  const ev=HebrewCalendar.calendar({start:t0,end:new Date(t0.getTime()+120*864e5),il:!!place.il,sedrot:false,noMinorFast:false,noRoshChodesh:false,noModern:true,noSpecialShabbat:true});
+  const seen=new Set(),rows=[];for(const e of ev){const f=e.getFlags();if(f&(flags.DAF_YOMI|flags.OMER_COUNT|flags.MOLAD|flags.SHABBAT_MEVARCHIM))continue;const name=e.render('en');if(seen.has(name))continue;seen.add(name);
+    const g=e.getDate().greg(),days=Math.round((g-t0)/864e5);if(!rows.length)upFirst=name+', '+(days===0?'today':days===1?'tomorrow':'in '+days+' days');rows.push(`<div class="ur"><div><b>${esc(name)}</b><span>${gfmt(g)}</span></div><em>${days===0?'Today':days===1?'Tomorrow':'in '+days+' days'}</em></div>`);if(rows.length>=12)break}
+  return rows.join('')||'<p class="empty">Nothing in the next few months.</p>'}
+function loadJS(u){return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=u;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
+loadJS('https://cdn.jsdelivr.net/npm/@hebcal/core@5.10.1/dist/bundle.min.js').then(()=>loadJS('https://cdn.jsdelivr.net/npm/@hebcal/learning@5.1.2/dist/bundle.min.js')).then(()=>{heb=true;paintZm();paintTools()}).catch(()=>{const B=document.getElementById('zmBox');if(B)B.innerHTML='<p class="empty">Zmanim could not load right now. Please refresh the page.</p>'});
+setInterval(paintZmSoft,30000);
+function paintZmSoft(){const a=document.activeElement;if(a&&(a.id==='zipi'||a.id==='zps'))return;paintZm()}
+const BOARDS=[['Interesting Discussions','https://www.imamother.com/forum/viewforum.php?f=42','💬'],['Kosher Kitchen','https://www.imamother.com/forum/viewforum.php?f=22','🍲'],['Fashion and Beauty','https://www.imamother.com/forum/viewforum.php?f=188','👗'],['Infants','https://www.imamother.com/forum/viewforum.php?f=16','🍼'],['The Writing Club','https://www.imamother.com/forum/viewforum.php?f=234','✍️'],['Best of Imamother','https://www.imamother.com/forum/viewtopic.php?t=543666','🏆']];
+function imaRows(k){const F=(D.forum||[]).slice(0,k);return F.length?`<div class="col ima">${F.map(f=>out(f.link,`<h4>${esc(f.title)}</h4><div class="meta">${f.board?`<span>${esc(f.board)}</span>`:''}<span>${ago(f.date)}</span>${newTag(f)}</div>`,'row')).join('')}</div>`:''}
+const boards=()=>`<div class="boards">${BOARDS.map(([n,u,e])=>out(u,`<span class="be">${e}</span><b>${esc(n)}</b><small>Open on Imamother ↗</small>`,'board')).join('')}</div>`;
+function imaSec(){return `<section class="sec duo"><a class="imatile" href="https://www.imamother.com/forum/portal.php" target="_blank" rel="noopener"><span class="imaart" aria-hidden="true">${icon('imamother')}</span><div class="imatx"><span class="kick">The forum for frum women</span><h2>Imamother</h2><p>Parenting, cooking, shidduchim, health and everything in between.</p></div><span class="go2">Open Imamother ↗</span></a><a class="imatile gd" href="https://www.godaven.com/" target="_blank" rel="noopener"><span class="imaart" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div class="imatx"><span class="kick">Minyan finder</span><h2>GoDaven</h2><p>Find a minyan near you for Shacharis, Mincha and Maariv, anywhere in the world.</p></div><span class="go2">Find a minyan ↗</span></a></section>`}
+function imaView(){const rows=imaRows(15);return `<div class="imahero"><div><h2>Imamother</h2><p>The top forum for frum women: parenting, cooking, shidduchim, health and everything in between. Every topic opens on Imamother.</p></div><a class="go2" href="https://www.imamother.com/forum/" target="_blank" rel="noopener">Visit the forum ↗</a></div>${rows?`<div class="sech" style="margin-top:28px"><h2 style="font-size:22px">Active topics</h2></div>${rows}`:''}<div class="sech" style="margin-top:28px"><h2 style="font-size:22px">Popular boards</h2></div>${boards()}`}
+
+const dlg=document.getElementById('dlg');
+function playYT(id,title,link){
+  const og=/^https?:/.test(location.origin)?'&origin='+encodeURIComponent(location.origin):'';
+  dlg.innerHTML=`<div class="pl"><div class="fb"><p>Loading… If it doesn't start, <a href="${esc(link)}" target="_blank" rel="noopener">watch on YouTube</a>.</p></div><iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1${og}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="dlg-b"><b>${esc(title)}</b><button class="x" id="dx">Close</button></div>`;
+  dlg.showModal();document.getElementById('dx').onclick=()=>dlg.close();
+}
+dlg.addEventListener('close',()=>{dlg.innerHTML=''});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+
+const REFRESH=15*60*1000;
+async function load(){
+  try{const r=await fetch('/api/feeds',{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j.news||!j.news.length)throw 0;D=j;live=true}
+  catch(e){if(!live)D=SNAP}
+  loadedAt=Date.now();render();tickStatus();
+}
+function tickStatus(){
+  const left=Math.max(0,REFRESH-(Date.now()-loadedAt)),m=Math.floor(left/60000),s=Math.floor(left/1000)%60;
+  const t=live?`Live · next update in ${m}:${String(s).padStart(2,'0')}`:'Sample data';
+  for(const id of ['dot','dot2'])document.getElementById(id).className='dot'+(live?'':' off');
+  document.getElementById('stx').textContent=t;document.getElementById('stx2').textContent=live?`${m}:${String(s).padStart(2,'0')}`:'Sample';
+}
+setInterval(()=>{if(Date.now()-loadedAt>=REFRESH)load();else tickStatus()},1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-loadedAt>=REFRESH)load()});
+setInterval(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const L=document.getElementById('lead');if(!L||L.matches(':hover'))return;adI=(adI+1)%ADS.length;L.querySelectorAll('.ad').forEach((a,i)=>a.classList.toggle('on',i===adI))},9000);
+load();
+}
+</script>
+
 </body>
 </html>

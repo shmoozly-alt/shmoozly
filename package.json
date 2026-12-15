@@ -1,14 +1,8 @@
 {
-  "name": "shmoozly",
-  "version": "1.0.0",
+  "name": "shmoozly-news",
   "private": true,
   "type": "module",
-  "description": "Shmoozly: the frum world's headlines and sites in one place.",
-  "scripts": {
-    "fetch": "node scripts/fetch-feeds.mjs"
-  },
-  "engines": { "node": ">=20" },
-  "dependencies": {
-    "fast-xml-parser": "4.5.3"
+  "engines": {
+    "node": ">=18"
   }
 }
